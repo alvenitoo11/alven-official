@@ -55,4 +55,23 @@
   } else {
     revealItems.forEach(item => item.classList.add('visible'));
   }
+
+  const domainSections = [
+    { id: 'business', theme: 'domain-business' },
+    { id: 'marketing', theme: 'domain-marketing' },
+    { id: 'others', theme: 'domain-others' }
+  ];
+  if ('IntersectionObserver' in window) {
+    const domainObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        body.classList.remove('domain-business', 'domain-marketing', 'domain-others');
+        body.classList.add(domainSections.find(item => item.id === entry.target.id).theme);
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    domainSections.forEach(item => {
+      const section = document.getElementById(item.id);
+      if (section) domainObserver.observe(section);
+    });
+  }
 })();
