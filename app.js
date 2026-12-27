@@ -8,10 +8,33 @@ menuButton.addEventListener('click',()=>menuToggle(!menu.classList.contains('ope
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menuToggle(false)});
 window.addEventListener('popstate',()=>showPage(location.hash.slice(1)||'home',false));
 const initial=location.hash.slice(1);if(initial)showPage(initial,false);
-const soundButton=document.getElementById('soundButton'),soundLabel=document.getElementById('soundLabel');
-let audioCtx=null,master=null,loopTimer=null,playing=false,step=0;
-const chords=[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,329.63],[196,246.94,293.66,349.23]];
-function note(freq,start,duration,gain,kind='sine'){const osc=audioCtx.createOscillator(),amp=audioCtx.createGain();osc.type=kind;osc.frequency.value=freq;amp.gain.setValueAtTime(.0001,start);amp.gain.exponentialRampToValueAtTime(gain,start+.025);amp.gain.exponentialRampToValueAtTime(.0001,start+duration);osc.connect(amp);amp.connect(master);osc.start(start);osc.stop(start+duration+.04);}
-function jazzBar(){if(!playing)return;const now=audioCtx.currentTime, chord=chords[step%4];chord.forEach((f,i)=>note(f*(i===3?2:1),now+i*.045,1.6,.012,'sine'));note(chord[0]/2,now,2.4,.025,'triangle');note(chord[2]*1.5,now+1.15,.55,.006,'sine');step++;loopTimer=setTimeout(jazzBar,2600);}
-soundButton.addEventListener('click',async()=>{if(!playing){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();master=audioCtx.createGain();master.gain.value=.17;master.connect(audioCtx.destination);playing=true;soundLabel.textContent='SOUND ON';soundButton.setAttribute('aria-pressed','true');jazzBar();}else{playing=false;clearTimeout(loopTimer);if(master)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.08);soundLabel.textContent='SOUND OFF';soundButton.setAttribute('aria-pressed','false');setTimeout(()=>{if(!playing&&audioCtx){audioCtx.close();audioCtx=null;master=null}},350);}});
+const soundButton=document.getElementById('soundButton'),soundLabel=document.getElementById('soundLabel'),musicPanel=document.getElementById('musicPlayerPanel');
+let ytPlayer=null,ytReady=false,playRequested=false,playing=false;
+window.onYouTubeIframeAPIReady=function(){
+  ytPlayer=new YT.Player('ytPlayer',{
+    width:'320',height:'180',videoId:'S-dRotOi01Q',
+    playerVars:{autoplay:0,controls:1,playsinline:1,rel:0,iv_load_policy:3},
+    events:{
+      onReady:function(){ytReady=true;ytPlayer.setVolume(70);if(playRequested)startMusic();},
+      onStateChange:function(event){
+        if(event.data===YT.PlayerState.PLAYING){playing=true;soundLabel.textContent='SOUND ON';soundButton.setAttribute('aria-pressed','true');}
+        if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){playing=false;soundLabel.textContent='SOUND OFF';soundButton.setAttribute('aria-pressed','false');}
+      }
+    }
+  });
+};
+function startMusic(){
+  if(!ytReady||!ytPlayer)return;
+  musicPanel.classList.add('visible');
+  ytPlayer.setVolume(70);
+  ytPlayer.playVideo();
+  playRequested=false;
+}
+soundButton.addEventListener('click',function(){
+  if(playing&&ytReady){ytPlayer.pauseVideo();return;}
+  playRequested=true;
+  musicPanel.classList.add('visible');
+  if(ytReady)startMusic();
+});
+const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';document.head.appendChild(api);
 })();
