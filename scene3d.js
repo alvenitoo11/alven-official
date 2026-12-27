@@ -47,4 +47,57 @@ function createDomainScene(id,kind){
 }
 createDomainScene('business3D','business');createDomainScene('marketing3D','marketing');
 
+
+function mountScene(id,setup,cameraZ=6){
+ const canvas=document.getElementById(id);if(!canvas)return;
+ const host=canvas.parentElement;let renderer=null,scene=null,camera=null,group=null,raf=0,active=false,px=0,py=0,ready=false;
+ const init=()=>{
+  const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
+  if(!renderer){renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(36,w/h,.1,50);camera.position.set(0,0,cameraZ);group=new THREE.Group();scene.add(group);scene.add(new THREE.HemisphereLight(0xf4f0e8,0x111318,1.9));const key=new THREE.DirectionalLight(0xffffff,4.1);key.position.set(3,4,6);scene.add(key);const rim=new THREE.PointLight(0x7894c4,22,12);rim.position.set(-4,1,2);scene.add(rim);setup(group,scene);}
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();ready=true;if(active&&!raf)animate();
+ };
+ const animate=()=>{if(!active||!ready){raf=0;return;}raf=requestAnimationFrame(animate);const t=performance.now()*.001;group.rotation.y+=(px+Math.sin(t*.24)*.07-group.rotation.y)*.035;group.rotation.x+=(py+Math.sin(t*.19)*.035-group.rotation.x)*.035;renderer.render(scene,camera);};
+ const resize=new ResizeObserver(init);resize.observe(host);
+ const visibility=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active){init();if(!raf)animate();}else{cancelAnimationFrame(raf);raf=0;}});visibility.observe(host);
+ host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();px=((e.clientX-r.left)/Math.max(1,r.width)-.5)*.35;py=((e.clientY-r.top)/Math.max(1,r.height)-.5)*.25;});
+ init();
+}
+function tigerScene(g){
+ const orange=new THREE.MeshStandardMaterial({color:0xb87536,metalness:.42,roughness:.38}),dark=new THREE.MeshStandardMaterial({color:0x171719,metalness:.28,roughness:.3}),ivory=new THREE.MeshStandardMaterial({color:0xe8ddc7,metalness:.18,roughness:.32}),gold=new THREE.MeshStandardMaterial({color:0xc6a16a,metalness:.78,roughness:.22});
+ const head=new THREE.Mesh(new THREE.SphereGeometry(1.12,40,32),orange);head.scale.set(.83,1.02,.62);g.add(head);
+ for(const x of [-.66,.66]){const ear=new THREE.Mesh(new THREE.SphereGeometry(.34,24,20),orange);ear.position.set(x,.83,-.02);ear.scale.set(.82,1,.48);g.add(ear);const inner=new THREE.Mesh(new THREE.SphereGeometry(.18,20,16),dark);inner.position.set(x,.84,.25);inner.scale.set(.8,1,.3);g.add(inner);}
+ for(const x of [-.36,.36]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.105,20,16),gold);eye.position.set(x,.23,.54);g.add(eye);const pupil=new THREE.Mesh(new THREE.SphereGeometry(.045,16,12),dark);pupil.position.set(x,.23,.625);g.add(pupil);}
+ for(const x of [-.34,.34]){const cheek=new THREE.Mesh(new THREE.SphereGeometry(.39,24,20),ivory);cheek.position.set(x,-.42,.45);cheek.scale.set(.92,.65,.42);g.add(cheek);}
+ const muzzle=new THREE.Mesh(new THREE.SphereGeometry(.2,24,16),dark);muzzle.position.set(0,-.2,.75);muzzle.scale.set(1.15,.65,.45);g.add(muzzle);
+ const stripe=(points,r=.035)=>{const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,24,r,8,false),dark);g.add(mesh);};
+ for(const s of [-1,1]){
+  stripe([[s*.18,.98,.36],[s*.28,.78,.49],[s*.22,.58,.56],[s*.42,.4,.53]],.045);
+  stripe([[s*.62,.92,.25],[s*.78,.66,.35],[s*.72,.42,.46]],.055);
+  stripe([[s*.8,.1,.28],[s*.68,-.08,.48],[s*.82,-.32,.36]],.045);
+  stripe([[s*.48,-.52,.58],[s*.35,-.7,.53],[s*.15,-.76,.48]],.035);
+ }
+ const brow=new THREE.Mesh(new THREE.TorusGeometry(.72,.012,5,80),gold);brow.scale.set(1,.72,1);brow.position.z=.46;g.add(brow);
+}
+function identityScene(g){
+ const chromeMat=new THREE.MeshStandardMaterial({color:0xcbd2dc,metalness:.9,roughness:.17});
+ function numeral(x){const s=new THREE.Shape();s.moveTo(-.34,.98);s.lineTo(-.03,1.2);s.lineTo(.3,1.2);s.lineTo(.3,-.9);s.lineTo(.62,-.9);s.lineTo(.62,-1.2);s.lineTo(-.42,-1.2);s.lineTo(-.42,-.9);s.lineTo(-.04,-.9);s.lineTo(-.04,.72);s.lineTo(-.34,.98);const geo=new THREE.ExtrudeGeometry(s,{depth:.22,bevelEnabled:true,bevelSegments:3,bevelSize:.045,bevelThickness:.04});geo.center();const m=new THREE.Mesh(geo,chromeMat);m.position.x=x;g.add(m);}
+ numeral(-.52);numeral(.52);
+ const moustacheMat=new THREE.MeshStandardMaterial({color:0x9ba8ba,metalness:.84,roughness:.2});
+ for(const side of [-1,1]){const curve=new THREE.CubicBezierCurve3(new THREE.Vector3(0,-.5,.38),new THREE.Vector3(side*.22,-.27,.52),new THREE.Vector3(side*.58,-.23,.42),new THREE.Vector3(side*.82,-.48,.3));const m=new THREE.Mesh(new THREE.TubeGeometry(curve,32,.055,10,false),moustacheMat);g.add(m);}
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(1.9,.008,5,100),new THREE.MeshBasicMaterial({color:0x7894c4,transparent:true,opacity:.48}));ring.rotation.x=1.2;g.add(ring);
+}
+function razorScene(g){
+ const black=new THREE.MeshStandardMaterial({color:0x111318,metalness:.78,roughness:.23}),gold=new THREE.MeshStandardMaterial({color:0xc7a35f,metalness:.88,roughness:.2}),steel=new THREE.MeshStandardMaterial({color:0x9da7b3,metalness:.92,roughness:.18});
+ const handle=new THREE.Mesh(new THREE.CylinderGeometry(.19,.24,2.35,32,1),black);handle.position.y=-.35;handle.rotation.z=-.13;g.add(handle);
+ const grip=new THREE.Mesh(new THREE.CylinderGeometry(.205,.245,1.25,32,1),new THREE.MeshStandardMaterial({color:0x242930,metalness:.55,roughness:.32}));grip.position.set(.02,-.45,.02);grip.rotation.z=-.13;g.add(grip);
+ for(const y of [-1.25,.22,.62]){const band=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.055,32),gold);band.position.set(-.0,y,.01);band.rotation.z=-.13;g.add(band);}
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,.4,24),gold);neck.position.set(.08,.95,0);neck.rotation.z=-.13;g.add(neck);
+ const head=new THREE.Mesh(new THREE.BoxGeometry(1.55,.34,.48),black);head.position.set(.1,1.25,0);head.rotation.z=-.08;g.add(head);
+ const trim=new THREE.Mesh(new THREE.BoxGeometry(1.48,.06,.5),gold);trim.position.set(.1,1.43,0);trim.rotation.z=-.08;g.add(trim);
+ for(let i=0;i<3;i++){const blade=new THREE.Mesh(new THREE.BoxGeometry(1.28,.025,.035),steel);blade.position.set(.1,1.48+i*.025,.16-i*.16);blade.rotation.z=-.08;g.add(blade);}
+}
+mountScene('tiger3D',tigerScene,5.6);
+mountScene('identity3D',identityScene,6.8);
+mountScene('razor3D',razorScene,6.4);
+
 }
