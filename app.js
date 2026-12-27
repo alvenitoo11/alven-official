@@ -48,7 +48,7 @@ function setMenu(open){
 }
 function reveal(root){
  if(reduced)return;
- const nodes=root.querySelectorAll('.section-head,.intro-layout,.vision-title,.principle-card,.universe-intro,.domain-feature,.featured-heading,.feature-tile,.identity-full-head,.identity-system,.ecosystem,.identity-outlook,.contact-film-center,.contact-film-bottom,.project-statement,.open-call,.project-directory,.project-join');
+ const nodes=root.querySelectorAll('.section-head,.intro-layout,.vision-title,.principle-card,.universe-intro,.domain-feature,.featured-heading,.feature-tile,.identity-full-head,.identity-system,.ecosystem,.identity-outlook,.contact-film-center,.contact-film-bottom,.project-statement,.open-call,.project-directory,.project-join,.project-showcase,.goods-card');
  if(window.gsap){
   gsap.killTweensOf(nodes);
   gsap.fromTo(nodes,{y:22,opacity:0},{y:0,opacity:1,duration:.72,stagger:.045,ease:'power3.out',clearProps:'transform,opacity'});
