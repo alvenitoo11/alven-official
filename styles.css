@@ -177,3 +177,15 @@ html[data-theme="light"] .morph-copy h2{color:#111820}
 html[data-theme="light"] .morph-copy p{color:#4f5d6a}
 html[data-theme="light"] .morph-meta,html[data-theme="light"] .morph-progress{color:#64717d}
 html[data-theme="light"] .morph-progress-line{background:#17212b30}
+
+
+/* Navigation accessibility and mobile menu clearance */
+body.menu-open{overflow:hidden;overscroll-behavior:none}
+.menu-overlay{padding-bottom:78px}
+@media(max-width:760px){.menu-overlay{padding-bottom:82px}}
+html[data-theme="light"] .menu-overlay{background:#f1f2ef;color:#111820}
+html[data-theme="light"] .menu-top,html[data-theme="light"] .menu-foot{color:#64717d}
+html[data-theme="light"] .menu-top button{color:#27313d}
+html[data-theme="light"] .menu-links a{border-color:#17212b24}
+html[data-theme="light"] .menu-links small,html[data-theme="light"] .menu-links b{color:#64717d}
+html[data-theme="light"] .menu-links a:hover{color:#1749a8}
