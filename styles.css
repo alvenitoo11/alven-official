@@ -245,3 +245,20 @@ body{background:var(--bg);color:var(--text);font-size:15px}
 
 /* Keep numeric zero unmistakably round in contact details */
 .contact-details>a>span{font-family:Arial,Helvetica,sans-serif!important;font-variant-numeric:lining-nums!important;font-feature-settings:normal!important;font-kerning:none!important}
+
+
+/* Final typography cleanup: plain, readable text */
+.contact-details>a,
+.contact-details>a>span,
+.site-footer>span{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:12px!important;
+  font-weight:400!important;
+  letter-spacing:normal!important;
+  font-variant-numeric:normal!important;
+  font-feature-settings:normal!important;
+  text-transform:none!important;
+  font-kerning:normal!important;
+}
+.contact-details>a{line-height:1.5}
+.site-footer>span{font-size:12px!important}
