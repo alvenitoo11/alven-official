@@ -46,3 +46,33 @@ body.domain-others{--accent:#8c8069}
 .index-rule{background:var(--accent)}
 .index-ghost{-webkit-text-stroke-color:color-mix(in srgb,var(--accent) 55%,transparent)}
 .hero-art-head span:last-child{color:var(--accent)}
+
+
+/* ALVEN editorial index — visual system correction */
+.hero-art{height:min(54vw,570px);max-height:570px;display:flex;flex-direction:column;justify-content:space-between;padding:22px 0 18px 28px;border-left:1px solid var(--line);color:var(--muted)}
+.hero-art-head,.hero-art-foot{width:100%;display:flex;justify-content:space-between;gap:12px;font:8px var(--mono);letter-spacing:.13em}
+.index-composition{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.index-ghost{font:clamp(190px,27vw,390px)/.8 var(--serif);letter-spacing:-.12em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--accent) 65%,transparent);transform:translateX(-.05em)}
+.index-rule{position:absolute;width:72%;height:1px;background:var(--accent);opacity:.8;transform:rotate(-34deg)}
+.index-caption{position:absolute;right:5%;bottom:18%;font:9px/1.7 var(--mono);letter-spacing:.12em;color:var(--ink)}
+.hero-art-foot{color:var(--muted);font-size:7px}
+body.domain-business{--accent:#52769c}
+body.domain-marketing{--accent:#a34a4d}
+body.domain-others{--accent:#8c8069}
+.hero-art,.hero-art *{transition:color .45s,border-color .45s,background-color .45s}
+.hero-art .index-ghost{-webkit-text-stroke-color:color-mix(in srgb,var(--accent) 65%,transparent)}
+.hero-art .index-rule{background:var(--accent)}
+.social-dock{position:fixed;z-index:60;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:19px;padding:10px 17px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(18px);box-shadow:0 8px 28px #00000012}
+.social-dock a{width:18px;height:18px;display:grid;place-items:center;color:var(--ink);opacity:.72;transition:opacity .2s,transform .2s}
+.social-dock a:hover{opacity:1;transform:translateY(-2px)}
+.social-dock svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.social-dock svg .solid{fill:currentColor;stroke:none}
+.social-dock svg .solid-fill{fill:currentColor;stroke:none}
+body{padding-bottom:34px}
+@media(max-width:800px){
+ .hero-art{right:-12px;top:0;width:54%;height:34vh;padding:12px 0 10px 12px;opacity:.88}
+ .hero-art-head,.hero-art-foot{font-size:6px}
+ .index-ghost{font-size:clamp(135px,42vw,220px)}
+ .index-caption{font-size:6px;right:2%;bottom:14%}
+ .social-dock{gap:17px;padding:9px 15px}
+}
