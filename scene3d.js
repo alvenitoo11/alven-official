@@ -20,4 +20,31 @@ const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientH
 const observer=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active&&!raf&&!reduced)animate();});observer.observe(host);
 function animate(){if(!active){raf=0;return;}raf=requestAnimationFrame(animate);const t=performance.now()*.001;pointer.x+=(pointer.tx-pointer.x)*.055;pointer.y+=(pointer.ty-pointer.y)*.055;sculpture.rotation.y+=(pointer.x+Math.sin(t*.28)*.08+scroll*.32-sculpture.rotation.y)*.045;sculpture.rotation.x+=(pointer.y+Math.sin(t*.22)*.045-sculpture.rotation.x)*.045;sculpture.rotation.z=Math.sin(t*.19)*.025;sculpture.position.y=Math.sin(t*.65)*.055;sculpture.scale.setScalar(1+Math.sin(t*.55)*.012);sculpture.rotation.y+=pointer.spin*.003;if(pointer.spin>0)pointer.spin=Math.max(0,pointer.spin-.012);dust.rotation.y=t*.025;dust.rotation.x=Math.sin(t*.11)*.08;renderer.render(scene,camera);}
 if(!reduced)animate();else{sculpture.rotation.y=-.18;renderer.render(scene,camera);}document.addEventListener('visibilitychange',()=>{if(document.hidden){active=false;cancelAnimationFrame(raf);raf=0;}else if(host.getBoundingClientRect().bottom>0&&host.getBoundingClientRect().top<innerHeight){active=true;if(!reduced&&!raf)animate();}});
+
+function createDomainScene(id,kind){
+ const canvas=document.getElementById(id);if(!canvas)return;
+ const host=canvas.parentElement,red=kind==='marketing';
+ const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.setSize(host.clientWidth,host.clientHeight,false);renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,host.clientWidth/Math.max(1,host.clientHeight),.1,50);camera.position.set(0,0,7);
+ const group=new THREE.Group();scene.add(group);
+ const mat=new THREE.MeshStandardMaterial({color:red?0xa74d5a:0x7894c4,metalness:.72,roughness:.24});
+ const light=new THREE.PointLight(red?0xb84e5c:0x91b4e8,red?26:32,16);light.position.set(-3,3,4);scene.add(light);scene.add(new THREE.HemisphereLight(0xffffff,0x101522,1.8));
+ if(!red){
+  const heights=[1.05,1.65,1.28,2.25,1.78];
+  heights.forEach((height,i)=>{const mesh=new THREE.Mesh(new THREE.CylinderGeometry(.19,.23,height,32,1),mat);mesh.position.set((i-2)*.72,-.6+height/2,0);mesh.rotation.z=(i-2)*-.035;group.add(mesh);});
+  const base=new THREE.Mesh(new THREE.TorusGeometry(2.15,.012,6,120),new THREE.MeshBasicMaterial({color:0x7894c4,transparent:true,opacity:.7}));base.rotation.x=Math.PI/2;base.position.y=-.7;group.add(base);
+  const orbit=new THREE.Mesh(new THREE.TorusGeometry(1.55,.009,6,120),new THREE.MeshBasicMaterial({color:0xc0d5f5,transparent:true,opacity:.5}));orbit.rotation.set(.9,.3,.2);group.add(orbit);
+ }else{
+  [1.85,1.35,.85].forEach((radius,i)=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,.018,8,100),mat);ring.rotation.set(.85+i*.22,.2+i*.45,i*.32);group.add(ring);});
+  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.38,2),new THREE.MeshStandardMaterial({color:0xe0a2a8,metalness:.55,roughness:.2}));group.add(core);
+  for(let i=0;i<4;i++){const dot=new THREE.Mesh(new THREE.SphereGeometry(.09,16,16),mat);const a=i*Math.PI/2;dot.position.set(Math.cos(a)*1.55,Math.sin(a)*1.1,.15);group.add(dot);}
+ }
+ let active=true,raf=0,px=0,py=0;host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();px=((e.clientX-r.left)/r.width-.5)*.3;py=((e.clientY-r.top)/r.height-.5)*.25;});
+ const resize=()=>{const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(host);
+ new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active&&!raf)animate();}).observe(host);
+ function animate(){if(!active){raf=0;return;}raf=requestAnimationFrame(animate);const t=performance.now()*.001;group.rotation.y+=(px+Math.sin(t*.35)*.1-group.rotation.y)*.035;group.rotation.x+=(py+Math.sin(t*.25)*.04-group.rotation.x)*.035;if(red)group.rotation.z=Math.sin(t*.2)*.04;else group.position.y=Math.sin(t*.7)*.06;renderer.render(scene,camera);}
+ animate();
+}
+createDomainScene('business3D','business');createDomainScene('marketing3D','marketing');
+
 }
