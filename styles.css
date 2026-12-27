@@ -237,3 +237,7 @@ body{background:var(--bg);color:var(--text);font-size:15px}
 .contact-details>a{font-family:var(--sans)!important;font-size:11px!important;font-weight:500!important;letter-spacing:.045em!important;line-height:1.5}
 .contact-details>a>span{font-family:var(--sans)!important;font-size:12px!important;font-weight:500!important;letter-spacing:.025em!important;text-transform:uppercase}
 @media(max-width:760px){.contact-details>a{font-size:10px!important;letter-spacing:.035em!important}.contact-details>a>span{font-size:11px!important;letter-spacing:.015em!important}}
+
+
+/* Footer copyright in a neutral sans-serif */
+.site-footer>span{font-family:var(--sans)!important;font-weight:500!important;letter-spacing:.06em!important}
