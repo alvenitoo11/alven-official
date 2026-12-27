@@ -25,3 +25,13 @@ body.page-business{--paper:#e2e8e6}body.page-marketing{--paper:#eadbd7}body.page
 }
 @media(max-width:370px){.hero-word{font-size:100px}.hero-topline{font-size:6px}.hero-emblem{width:65%}.finale h2{font-size:40px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.js .home-hero .reveal{opacity:1;transform:none}}
+
+/* ALVEN 3D tiger — responsive hero stage */
+.tiger-stage{position:absolute;inset:0;display:grid;place-items:center;z-index:2;overflow:visible;touch-action:pan-y;}
+.tiger-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;outline:0;}
+.tiger-stage .hero-fallback{position:relative;z-index:1;transition:opacity .65s ease;}
+.tiger-stage.loaded .hero-fallback{opacity:0;pointer-events:none;}
+.tiger-stage.error canvas{display:none;}
+.tiger-stage.loaded canvas{z-index:2;}
+@media(max-width:650px){.tiger-stage{inset:0 -3vw;}.tiger-stage canvas{width:100%;height:100%;}.tiger-stage .hero-fallback{width:min(68%,290px);}}
+@media(prefers-reduced-motion:reduce){.tiger-stage .hero-fallback{animation:none;}}
