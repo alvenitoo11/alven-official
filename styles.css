@@ -87,3 +87,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 }
 @media(max-width:380px){.center-nav{gap:22px}.center-nav a{font-size:6px}.hero-title-wrap h1{font-size:25vw}.social-dock a{width:29px;height:30px}.social-dock svg{width:13px;height:13px}.section-kicker{font-size:5.5px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-timeline:none!important}}
+
+.menu-overlay.open~.social-dock{z-index:170}
+.menu-overlay{padding-bottom:88px}
+.social-dock .linkedin-dock{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--muted);opacity:.65;cursor:default}
+.social-dock .linkedin-dock:hover{background:transparent;color:var(--muted);transform:none}
+@media(max-width:650px){.social-dock .linkedin-dock{width:32px;height:32px}.menu-overlay{padding-bottom:84px}}
