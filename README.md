@@ -1,15 +1,21 @@
 # ALVEN — Official Website
 
-ALVEN's horizontal, multi-directional editorial web experience.
+Responsive editorial platform for ALVEN.
+
+## Structure
+- Home and editorial identity
+- Business & Finance
+- Marketing & Strategy
+- Others: Philosophy, History & Society, Science & Reality
+- Editorial series, projects, films and About
 
 ## Files
-- `index.html` — experience structure and navigation scenes
-- `styles.css` — responsive visual system and color atmospheres
-- `app.js` — horizontal navigation, touch gestures, keyboard navigation and interface sound toggle
+- `index.html` — page structure and content
+- `styles.css` — responsive design system, typography and domain palettes
+- `app.js` — navigation, light/dark theme and scroll reveals
 
-## Publish with GitHub Pages
-The repository includes a GitHub Actions workflow at `.github/workflows/pages.yml`.
-In GitHub, open **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**, then run the workflow from **Actions** or push a new commit to `main`.
+## Publish
+The repository uses GitHub Actions for GitHub Pages deployment. Check **Actions** for the latest deployment status and **Settings → Pages** for the published URL.
 
-## Current scope
-This is the first hosted implementation. The tiger treatment is currently an abstract visual placeholder, not a photorealistic interactive 3D model. The content manager, real media URLs, and full WebGL scene are not yet implemented.
+## Notes
+The tiger GLB has not yet been integrated. The current hero uses a lightweight abstract graphic. No fabricated LinkedIn link is included. The social links point to the known ALVEN accounts.
