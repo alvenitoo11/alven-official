@@ -76,3 +76,26 @@ body{padding-bottom:34px}
  .index-caption{font-size:6px;right:2%;bottom:14%}
  .social-dock{gap:17px;padding:9px 15px}
 }
+
+
+/* Persistent social dock — larger, airy glass finish */
+.social-dock{
+  gap:22px;
+  padding:12px 21px;
+  min-height:54px;
+  border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);
+  background:color-mix(in srgb,var(--paper) 64%,transparent);
+  backdrop-filter:blur(24px) saturate(145%);
+  -webkit-backdrop-filter:blur(24px) saturate(145%);
+  box-shadow:0 10px 34px #0000000d, inset 0 1px 0 #ffffff30;
+}
+.social-dock a{width:23px;height:23px;opacity:.78}
+.social-dock svg{width:20px;height:20px;stroke-width:1.55}
+.social-dock a:hover{opacity:1;transform:translateY(-2px) scale(1.05)}
+body{padding-bottom:72px}
+@media(max-width:800px){
+  .social-dock{bottom:max(12px,env(safe-area-inset-bottom));gap:19px;padding:11px 19px;min-height:52px}
+  .social-dock a{width:22px;height:22px}
+  .social-dock svg{width:19px;height:19px}
+  body{padding-bottom:68px}
+}
