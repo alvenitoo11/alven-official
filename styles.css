@@ -63,3 +63,13 @@ body.domain-business{--accent:#527b98}body.domain-marketing{--accent:#a04e50}bod
  .series-grid-two article{min-height:300px;padding:20px}
  .series-grid-two article h3{font-size:48px}
 }
+
+.field-business .series-section{width:100%;margin:0;padding-top:80px;padding-bottom:0;border-top:1px solid #202d3430}
+.field-business .series-head{margin-bottom:35px}
+.field-business .series-head h2{font:clamp(48px,6vw,78px)/.94 var(--serif);letter-spacing:-.06em;margin:0}
+.marketing-hold{padding:95px 0 105px;max-width:760px}
+.marketing-hold h2{font:clamp(58px,7vw,94px)/.92 var(--serif);letter-spacing:-.06em;margin:22px 0}
+.marketing-hold h2 em{font-weight:400;color:#9b5556}
+.marketing-hold>p:not(.eyebrow){font-size:12px;line-height:1.9;color:#66595a;max-width:390px}
+.marketing-hold>span{display:inline-block;margin-top:28px;font:8px var(--mono);letter-spacing:.14em;color:#95696a}
+@media(max-width:800px){.field-business .series-section{padding-top:60px}.field-business .series-head{margin-bottom:25px}.marketing-hold{padding:65px 0 75px}.marketing-hold h2{font-size:58px}}
