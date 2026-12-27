@@ -1,21 +1,35 @@
 # ALVEN — Official Website
 
-Responsive editorial platform for ALVEN.
+Mobile-first editorial platform for ALVEN.
 
-## Structure
-- Home and editorial identity
-- Business & Finance
-- Marketing & Strategy
-- Others: Philosophy, History & Society, Science & Reality
-- Editorial series, projects, films and About
+## Editorial architecture
+- Two core universes: Business & Finance; Marketing & Strategy.
+- One collective entry point: Others, containing Philosophy, History & Society, and Science & Reality.
+- Editorial archive, recurring series, selected concepts, moving image, and About.
+
+## Identity hierarchy
+1. ALVEN wordmark and editorial typography.
+2. Number 11 as a recurring secondary signature.
+3. Editorial voice, content quality, and visual system.
+4. Domain-specific palettes and motion.
+5. Tiger head as an occasional, restrained symbolic detail.
+6. Moustache as a rare, subtle visual easter egg.
+
+The tiger and moustache are intentionally not dominant elements. The current hero uses a lightweight abstract composition; the GLB tiger model is not yet integrated.
+
+## Interface
+- Natural vertical reading flow; horizontal rails only for collections.
+- Light/dark theme toggle, with preference saved locally.
+- Persistent social dock at the bottom of the interface.
+- Reduced-motion support and responsive mobile navigation.
+
+## Social links
+Instagram, TikTok, X, and YouTube are configured. LinkedIn is intentionally omitted until the official profile URL is supplied.
 
 ## Files
-- `index.html` — page structure and content
-- `styles.css` — responsive design system, typography and domain palettes
-- `app.js` — navigation, light/dark theme and scroll reveals
+- `index.html` — page structure and content.
+- `styles.css` — responsive design system and themes.
+- `app.js` — menu, theme persistence, and reveal effects.
 
 ## Publish
-The repository uses GitHub Actions for GitHub Pages deployment. Check **Actions** for the latest deployment status and **Settings → Pages** for the published URL.
-
-## Notes
-The tiger GLB has not yet been integrated. The current hero uses a lightweight abstract graphic. No fabricated LinkedIn link is included. The social links point to the known ALVEN accounts.
+GitHub Actions deploys the site to GitHub Pages. Check the Actions tab for deployment status.
