@@ -33,3 +33,6 @@ Instagram, TikTok, X, and YouTube are configured. LinkedIn is intentionally omit
 
 ## Publish
 GitHub Actions deploys the site to GitHub Pages. Check the Actions tab for deployment status.
+
+## Current design direction
+The opening section uses an editorial typographic composition rather than a mascot or decorative 3D object. The domain atmosphere can shift as the reader enters Business, Marketing, or Others. The tiger and moustache remain optional, restrained details and are not used as the main visual identity.
