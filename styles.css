@@ -73,3 +73,46 @@ body.domain-business{--accent:#527b98}body.domain-marketing{--accent:#a04e50}bod
 .marketing-hold>p:not(.eyebrow){font-size:12px;line-height:1.9;color:#66595a;max-width:390px}
 .marketing-hold>span{display:inline-block;margin-top:28px;font:8px var(--mono);letter-spacing:.14em;color:#95696a}
 @media(max-width:800px){.field-business .series-section{padding-top:60px}.field-business .series-head{margin-bottom:25px}.marketing-hold{padding:65px 0 75px}.marketing-hold h2{font-size:58px}}
+
+/* Business Decoded — DOMUS ELF visual explainer */
+.business-visual{margin:88px 0 0;padding:38px 0 44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.visual-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:42px}
+.visual-heading h3{font:clamp(38px,5vw,64px)/.98 var(--serif);letter-spacing:-.055em;margin:14px 0 0}
+.visual-heading h3 em{font-weight:400;color:#557d98}
+.visual-stamp{border:1px solid #557d9866;padding:12px 14px;font:10px var(--mono);letter-spacing:.1em;color:var(--ink);text-align:center;transform:rotate(2deg)}
+.visual-stamp span{display:block;font-size:7px;color:var(--muted);margin-top:6px}
+.visual-sales{display:grid;grid-template-columns:1fr 2fr 1.2fr;align-items:center;gap:15px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:15px}
+.visual-sales>span,.visual-sales b small{font:8px var(--mono);letter-spacing:.13em;color:var(--muted)}
+.visual-sales strong{font:16px var(--serif);font-weight:400}
+.visual-sales strong i{font-weight:400;color:var(--muted)}
+.visual-sales>b{font:clamp(17px,2vw,24px) var(--sans);font-weight:600;text-align:right}
+.visual-sales b small{display:block;margin-top:4px}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric-card{padding:21px 20px 18px;background:#fff5;border:1px solid var(--line);min-height:225px;display:flex;flex-direction:column}
+body.dark .metric-card{background:#ffffff08}
+.metric-top{display:flex;justify-content:space-between;font:8px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.metric-top span:last-child{color:var(--ink)}
+.metric-card>strong{font:clamp(24px,3vw,36px) var(--sans);letter-spacing:-.06em;margin:24px 0 10px}
+.metric-card>strong small{font-size:10px;letter-spacing:0;color:var(--muted)}
+.metric-card p{font-size:10px;line-height:1.75;color:var(--muted);max-width:290px;margin:0 0 20px}
+.metric-track{height:3px;background:var(--line);margin-top:auto;overflow:hidden}
+.metric-track i{display:block;width:0;height:100%;background:#557d98;transition:width 1.2s cubic-bezier(.2,.75,.2,1)}
+.metric-profit .metric-track i{background:#a96a55}
+.metric-cash .metric-track i{background:#7a8c6a}
+.business-visual.is-visible .metric-track i{width:var(--bar)}
+.visual-footnote{display:grid;grid-template-columns:1fr 2fr;gap:15px;margin-top:23px}
+.visual-footnote span{font:8px var(--mono);letter-spacing:.13em;color:var(--muted)}
+.visual-footnote p{font-size:11px;line-height:1.8;max-width:580px;margin:0}
+@media(max-width:700px){
+ .business-visual{margin-top:60px;padding:30px 0}
+ .visual-heading{margin-bottom:28px}
+ .visual-stamp{font-size:8px;padding:9px}
+ .visual-sales{grid-template-columns:1fr 1fr;gap:9px}
+ .visual-sales>span{grid-column:1/-1}
+ .visual-sales>b{text-align:left}
+ .metric-grid{grid-template-columns:1fr;gap:8px}
+ .metric-card{min-height:190px;padding:17px}
+ .metric-card>strong{margin:18px 0 8px}
+ .visual-footnote{grid-template-columns:1fr;gap:9px}
+}
+@media(prefers-reduced-motion:reduce){.metric-track i{transition:none}.business-visual .metric-track i{width:var(--bar)}}
