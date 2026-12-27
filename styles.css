@@ -262,3 +262,15 @@ body{background:var(--bg);color:var(--text);font-size:15px}
 }
 .contact-details>a{line-height:1.5}
 .site-footer>span{font-size:12px!important}
+
+
+/* Flat editorial illustrations — no 3D elements */
+.domain-art:before{content:none!important;display:none!important}
+.editorial-illustration{display:block;color:var(--text);max-width:100%;height:auto}
+.tiger-illustration{width:min(100%,520px);max-height:260px;margin:0 auto 16px;color:#d8d5ce}
+.vision-tiger-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:250px;padding:18px 0}
+.vision-tiger-stage canvas,.domain-art canvas,.identity-mark canvas{display:none!important}
+.domain-illustration{width:100%;height:100%;max-height:210px;padding:12px 20px;color:var(--blue)}
+.marketing-art .domain-illustration{color:var(--red)}
+.identity-illustration{width:100%;max-width:340px;max-height:260px;margin:auto;color:var(--blue)}
+.identity-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:280px}
