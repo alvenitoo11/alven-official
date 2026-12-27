@@ -15,3 +15,51 @@ a{color:inherit}.grain{position:fixed;inset:-50%;z-index:30;pointer-events:none;
 
 @media(max-width:800px){.main-nav.open{display:flex;position:absolute;top:64px;left:0;right:0;padding:18px 20px 22px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;gap:18px;box-shadow:0 18px 28px #0000000b}.main-nav.open a{font-size:10px}.menu-toggle[aria-expanded="true"] i:first-child{transform:translateY(3px) rotate(45deg)}.menu-toggle[aria-expanded="true"] i:last-child{transform:translateY(-3px) rotate(-45deg)}.menu-toggle i{transition:transform .2s}}
 body.domain-business{--accent:#527b98}body.domain-marketing{--accent:#a04e50}body.domain-others{--accent:#9b8c70}
+
+/* ALVEN editorial homepage — intro and interactive tiger stage */
+.hero-main-intro{grid-template-columns:1.08fr .92fr;min-height:620px;gap:2vw}
+.hero-intro{max-width:390px;margin:35px 0 0 8px}
+.hero-intro p{font-size:12px;line-height:1.9;color:var(--muted);margin:0 0 22px}
+.tiger-stage{height:min(54vw,620px);min-height:470px;position:relative;overflow:hidden;border-left:1px solid var(--line);background:radial-gradient(ellipse at 50% 47%,#53616b30 0%,#87949a12 34%,transparent 70%);touch-action:pan-y}
+.tiger-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}
+.tiger-stage-top,.tiger-stage-bottom{position:absolute;left:20px;right:20px;z-index:4;display:flex;justify-content:space-between;color:var(--muted);font:7px var(--mono);letter-spacing:.12em}
+.tiger-stage-top{top:17px}.tiger-stage-bottom{bottom:17px}
+.tiger-fallback{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.tiger-orbit{position:absolute;width:76%;aspect-ratio:1;border:1px solid #75889465;border-radius:50%;transform:scaleY(.62) rotate(28deg)}
+.tiger-orbit-b{width:93%;transform:scaleY(.38) rotate(-35deg);border-color:#75889435}
+.tiger-monogram{font:clamp(100px,17vw,210px) var(--serif);color:#66757c;opacity:.3;position:relative}
+.tiger-monogram span{font:10px var(--mono);position:absolute;top:16%;right:-10%}
+.tiger-fallback-note{position:absolute;bottom:17%;font:7px var(--mono);letter-spacing:.2em;color:var(--muted)}
+.tiger-stage.loaded .tiger-fallback{display:none}
+.tiger-stage.error canvas{display:none}
+.hero-foot{position:relative;z-index:5}
+.field-business{position:relative;overflow:hidden}
+.field-business:before{content:"";position:absolute;right:-12%;top:17%;width:45vw;aspect-ratio:1;border:1px solid #527b9828;border-radius:50%;pointer-events:none}
+.field-business:after{content:"";position:absolute;right:-7%;top:22%;width:36vw;aspect-ratio:1;border:1px solid #527b9828;border-radius:50%;pointer-events:none}
+.editorial-feature{position:relative;z-index:1}
+.feature-art:after{content:"";position:absolute;inset:15% 8%;border:1px solid #9bb6c72c;transform:skewY(-12deg);pointer-events:none}
+.equation{position:relative;z-index:1;text-shadow:0 8px 35px #0003}
+.series-grid-two{grid-template-columns:1fr 1fr}
+.series-grid-two article{min-height:390px;padding:25px}
+.series-grid-two article>div{position:relative;z-index:1}
+.series-grid-two article>div small{font:8px var(--mono);letter-spacing:.13em;color:#696a63}
+.series-grid-two article h3{font:clamp(43px,5.4vw,70px)/.9 var(--serif);margin:15px 0;letter-spacing:-.055em}
+.series-grid-two article h3 em{font-weight:400;color:#777265}
+.series-grid-two article p{font-size:11px;line-height:1.8;max-width:310px}
+.series-grid-two article>b{font:clamp(110px,15vw,190px) var(--serif);right:22px;top:44px}
+.series-card-business{background:#d6e0e6!important}
+.series-card-domus{background:#d9d2c5!important}
+.series-open{font:8px var(--mono);letter-spacing:.12em;text-decoration:none;border-top:1px solid #77765d55;padding-top:16px;position:relative;z-index:2}
+.series-period{color:#9a5556}
+@media(max-width:800px){
+ .hero-main-intro{display:flex;flex-direction:column;gap:0;padding-top:9vh}
+ .hero-main-intro .hero-copy{width:100%}
+ .hero-intro{margin:24px 0 0 5px;max-width:310px}
+ .hero-intro p{font-size:10px}
+ .tiger-stage{width:100%;height:44vh;min-height:280px;border-left:0;border-top:1px solid var(--line);margin-top:35px}
+ .tiger-stage-top,.tiger-stage-bottom{left:5px;right:5px;font-size:6px}
+ .tiger-monogram{font-size:145px}
+ .series-grid-two{grid-template-columns:1fr}
+ .series-grid-two article{min-height:300px;padding:20px}
+ .series-grid-two article h3{font-size:48px}
+}
