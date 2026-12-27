@@ -10,3 +10,30 @@
 .social-dock svg .solid{fill:currentColor;stroke:none}
 .social-dock svg .solid-fill{fill:currentColor;stroke:none}
 @media(max-width:800px){.social-dock{bottom:max(10px,env(safe-area-inset-bottom));gap:3px;padding:6px 8px}.social-dock a{width:36px;height:36px}.site-footer{padding-bottom:90px}.mobile-menu{padding-bottom:110px}}
+
+/* Editorial opening — typographic, restrained, responsive */
+.hero{min-height:min(880px,calc(100svh - 76px));}
+.hero-main{grid-template-columns:1.18fr .82fr;min-height:clamp(480px,66vh,700px);gap:2vw}
+.hero-copy h1{font-size:clamp(120px,19vw,270px);letter-spacing:-.12em}
+.hero-art{height:clamp(390px,47vw,590px);max-height:none;display:flex;flex-direction:column;justify-content:space-between;padding:22px 0 18px 24px;border-left:1px solid var(--line);overflow:hidden}
+.hero-art-head,.hero-art-foot{display:flex;justify-content:space-between;gap:12px;font:8px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.index-composition{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.index-ghost{font:clamp(210px,31vw,440px)/.72 var(--serif);letter-spacing:-.13em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--ink) 26%,transparent);transform:translateX(-.055em);user-select:none}
+.index-rule{position:absolute;width:70%;height:1px;background:var(--ink);opacity:.3;transform:rotate(-34deg)}
+.index-caption{position:absolute;right:4%;bottom:19%;font:9px/1.6 var(--mono);letter-spacing:.13em;color:var(--muted);text-align:right}
+.hero-art-foot{padding-top:14px;border-top:1px solid var(--line);font-size:7px}
+.hero-art-foot span:nth-child(2){color:var(--muted)}
+.hero-subline{gap:clamp(25px,6vw,90px)}
+.hero-bottom{border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:800px){
+ .hero{min-height:calc(90svh - 64px)}
+ .hero-main{display:grid;grid-template-columns:1fr;min-height:0;padding-top:12vh;gap:0}
+ .hero-copy{z-index:2}
+ .hero-copy h1{font-size:clamp(100px,25vw,170px);margin-bottom:28px}
+ .hero-art{position:absolute;right:-20px;top:0;width:54%;height:38vh;min-height:260px;padding:12px 0 12px 12px;opacity:.75;z-index:0}
+ .hero-art-head,.hero-art-foot{font-size:6px}
+ .index-ghost{font-size:clamp(155px,43vw,250px)}
+ .index-caption{font-size:6px;bottom:16%}
+ .hero-subline{position:relative;z-index:2}
+ .hero-bottom{margin-top:30px}
+}
