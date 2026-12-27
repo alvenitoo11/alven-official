@@ -1,42 +1,17 @@
-(() => {
-  const body=document.body;
-  const themeButton=document.getElementById('theme-toggle');
-  const menuButton=document.getElementById('menu-toggle');
-  const nav=document.querySelector('.main-nav');
-  try{if(localStorage.getItem('alven-theme')==='dark')body.classList.add('dark')}catch(e){}
-  const label=()=>{const dark=body.classList.contains('dark');themeButton.innerHTML=(dark?'◑':'◐')+' <span>MODE</span>';themeButton.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')};
-  label();
-  themeButton?.addEventListener('click',()=>{body.classList.toggle('dark');try{localStorage.setItem('alven-theme',body.classList.contains('dark')?'dark':'light')}catch(e){}label()});
-  menuButton?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open))});
-  nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuButton?.setAttribute('aria-expanded','false')}));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav?.classList.remove('open');menuButton?.setAttribute('aria-expanded','false')}});
-  const sections=[['business','domain-business'],['marketing','domain-marketing'],['others','domain-others']];
-  const animated=document.querySelectorAll('.reveal-on-scroll');
-  if('IntersectionObserver'in window){
-    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}}),{threshold:.18});
-    animated.forEach(el=>revealObserver.observe(el));
-  }else{animated.forEach(el=>el.classList.add('is-visible'))}
-
-  const collection=document.getElementById('collection-rate');
-  const rateLabel=document.getElementById('collection-rate-label');
-  const cashPosition=document.getElementById('cash-position');
-  const cashExplanation=document.getElementById('cash-explanation');
-  if(collection&&rateLabel&&cashPosition&&cashExplanation){
-    const money=value=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Math.abs(value))+' DA';
-    const updateCash=()=>{
-      const rate=Number(collection.value);
-      const collected=1000000*rate/100;
-      const position=collected-800000;
-      rateLabel.textContent=rate+'%';
-      cashPosition.textContent=(position<0?'−':'+')+money(position);
-      cashPosition.classList.toggle('negative',position<0);
-      cashExplanation.textContent=money(collected)+' collected − 800,000 DA paid costs. '+(position<0?'The business has a cash shortfall.':'This amount remains available before any other payments.');
-    };
-    collection.addEventListener('input',updateCash);
-    updateCash();
-  }
-  if('IntersectionObserver'in window){
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;body.classList.remove('domain-business','domain-marketing','domain-others');const item=sections.find(x=>x[0]===entry.target.id);if(item)body.classList.add(item[1])}),{rootMargin:'-38% 0px -52% 0px'});
-    sections.forEach(([id])=>{const el=document.getElementById(id);if(el)observer.observe(el)});
-  }
+(()=>{
+const pages=[...document.querySelectorAll('[data-page]')], menu=document.getElementById('menuPanel'), menuButton=document.getElementById('menuButton');
+function showPage(id,update=true){const target=pages.find(p=>p.dataset.page===id)||pages[0];pages.forEach(p=>p.classList.toggle('active',p===target));document.body.classList.remove('domain-business','domain-marketing','domain-others');if(['business','marketing','others'].includes(id))document.body.classList.add('domain-'+id);if(update)history.pushState({page:id},'', '#'+id);menu.classList.remove('open');menu.setAttribute('aria-hidden','true');menuButton.setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-route]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.route)}));
+document.querySelectorAll('[data-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.scroll)?.scrollIntoView({behavior:'smooth'})}));
+function menuToggle(open){menu.classList.toggle('open',open);menu.setAttribute('aria-hidden',String(!open));menuButton.setAttribute('aria-expanded',String(open));}
+menuButton.addEventListener('click',()=>menuToggle(!menu.classList.contains('open')));document.getElementById('menuClose').addEventListener('click',()=>menuToggle(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menuToggle(false)});
+window.addEventListener('popstate',()=>showPage(location.hash.slice(1)||'home',false));
+const initial=location.hash.slice(1);if(initial)showPage(initial,false);
+const soundButton=document.getElementById('soundButton'),soundLabel=document.getElementById('soundLabel');
+let audioCtx=null,master=null,loopTimer=null,playing=false,step=0;
+const chords=[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,329.63],[196,246.94,293.66,349.23]];
+function note(freq,start,duration,gain,kind='sine'){const osc=audioCtx.createOscillator(),amp=audioCtx.createGain();osc.type=kind;osc.frequency.value=freq;amp.gain.setValueAtTime(.0001,start);amp.gain.exponentialRampToValueAtTime(gain,start+.025);amp.gain.exponentialRampToValueAtTime(.0001,start+duration);osc.connect(amp);amp.connect(master);osc.start(start);osc.stop(start+duration+.04);}
+function jazzBar(){if(!playing)return;const now=audioCtx.currentTime, chord=chords[step%4];chord.forEach((f,i)=>note(f*(i===3?2:1),now+i*.045,1.6,.012,'sine'));note(chord[0]/2,now,2.4,.025,'triangle');note(chord[2]*1.5,now+1.15,.55,.006,'sine');step++;loopTimer=setTimeout(jazzBar,2600);}
+soundButton.addEventListener('click',async()=>{if(!playing){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();master=audioCtx.createGain();master.gain.value=.17;master.connect(audioCtx.destination);playing=true;soundLabel.textContent='SOUND ON';soundButton.setAttribute('aria-pressed','true');jazzBar();}else{playing=false;clearTimeout(loopTimer);if(master)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.08);soundLabel.textContent='SOUND OFF';soundButton.setAttribute('aria-pressed','false');setTimeout(()=>{if(!playing&&audioCtx){audioCtx.close();audioCtx=null;master=null}},350);}});
 })();
