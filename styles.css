@@ -108,3 +108,7 @@ main{position:relative;z-index:1}
  .identity-grid h2:before,.universe-heading h2:before,.content-split h2:before,.social-section h2:before{font-size:120px}
 }
 @media(prefers-reduced-motion:reduce){.tiger-drawing,.hero:before,.orbit,.page-hero:before{animation:none!important}}
+
+.home-section,.vision-band,.social-section,.page-content{opacity:.65;transform:translateY(22px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.home-section.in-view,.vision-band.in-view,.social-section.in-view,.page-content.in-view{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.home-section,.vision-band,.social-section,.page-content{opacity:1;transform:none;transition:none}}
