@@ -1,148 +1,118 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101d25"><meta name="description" content="ALVEN 11 — Beyond the Obvious. An independent editorial and creative identity exploring ideas, systems and ventures.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111b20">
+<meta name="description" content="ALVEN 11 — Beyond the Obvious. An independent editorial identity exploring business, strategy, ideas and the world beyond the obvious.">
 <title>ALVEN 11 — Beyond the Obvious</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<div class="noise" aria-hidden="true"></div>
 <header class="site-header">
  <a class="brand" href="#home" data-route="home" aria-label="ALVEN home">ALVEN<span>11</span></a>
- <div class="header-meta">INDEPENDENT IDEAS &amp; VENTURES <i></i> EST. MMXXVI</div>
- <button class="menu-trigger" id="menuButton" aria-expanded="false" aria-controls="menuPanel"><span>MENU</span><b><i></i><i></i></b></button>
+ <span class="header-note">INDEPENDENT EDITORIAL IDENTITY</span>
+ <button class="menu-trigger" id="menuButton" aria-expanded="false" aria-controls="menuPanel" aria-label="Open menu"><span>MENU</span><i></i><i></i></button>
 </header>
 <nav class="menu-overlay" id="menuPanel" aria-hidden="true">
- <div class="menu-top"><span>ALVEN 11 / EXPLORE</span><button id="menuClose">CLOSE</button></div>
+ <div class="menu-top"><span>ALVEN 11 / INDEX</span><button id="menuClose">CLOSE</button></div>
  <div class="menu-links">
-  <a href="#home" data-route="home"><small>00</small><span>Home</span><em>01</em></a>
-  <a href="#business" data-route="business"><small>01</small><span>Business &amp; Finance</span><em>02</em></a>
-  <a href="#marketing" data-route="marketing"><small>02</small><span>Marketing &amp; Strategy</span><em>03</em></a>
-  <a href="#others" data-route="others"><small>03</small><span>Others</span><em>04</em></a>
-  <a href="#projects" data-route="projects"><small>04</small><span>Projects</span><em>05</em></a>
-  <a href="#about" data-route="about"><small>05</small><span>About</span><em>06</em></a>
-  <a href="#contact" data-route="contact"><small>06</small><span>Contact</span><em>07</em></a>
+  <a href="#home" data-route="home"><small>00</small><span>Home</span></a>
+  <a href="#business" data-route="business"><small>01</small><span>Business &amp; Finance</span></a>
+  <a href="#marketing" data-route="marketing"><small>02</small><span>Marketing &amp; Strategy</span></a>
+  <a href="#others" data-route="others"><small>03</small><span>Others</span></a>
+  <a href="#domus" data-route="domus"><small>04</small><span>DOMUS ELF</span></a>
+  <a href="#about" data-route="home" data-scroll="about"><small>05</small><span>About ALVEN</span></a>
+  <a href="#contact" data-route="home" data-scroll="contact"><small>06</small><span>Contact</span></a>
  </div>
  <div class="menu-foot"><span>BEYOND THE OBVIOUS.</span><span>ALVEN 11 © 2026</span></div>
 </nav>
+
 <main id="app">
 <section class="page active" id="home" data-page="home">
- <div class="home-hero">
-  <div class="hero-topline"><span>AN INDEPENDENT UNIVERSE</span><span>NO. 011 — MMXXVI</span></div>
-  <div class="hero-composition">
-   <div class="hero-copy">
-    <p class="eyebrow reveal">IDEAS / CULTURE / CREATION</p>
-    <h1 class="hero-word reveal">ALVEN<span>.</span></h1>
-    <div class="hero-manifesto reveal"><b>11</b><p>BEYOND<br><i>THE OBVIOUS.</i></p></div>
-    <p class="hero-intro reveal">An independent editorial and creative identity exploring the ideas, systems and perspectives that shape our world.</p>
-   </div>
-   <div class="hero-visual" aria-label="Abstract ALVEN emblem">
-    <div class="visual-index">FIG. 011 <span>—</span> THE OTHER ANGLE</div>
-    <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div><div class="visual-orbit orbit-c"></div>
-    <div id="tiger-stage" class="tiger-stage" aria-label="Interactive 3D tiger head"><canvas id="tiger-canvas" aria-hidden="true"></canvas><svg class="hero-emblem hero-fallback" viewBox="0 0 520 560" role="img" aria-label="Abstract geometric tiger engraving">
-     <defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8d5df"/><stop offset=".52" stop-color="#668ea0"/><stop offset="1" stop-color="#d6c7a8"/></linearGradient></defs>
-     <g fill="none" stroke="url(#metal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M126 175 83 67 194 119Q260 91 326 119L437 67 394 175Q431 264 393 354Q358 445 260 492Q162 445 127 354Q89 264 126 175Z"/>
-      <path d="M126 175Q166 202 187 246M394 175Q354 202 333 246M194 119Q206 169 229 197M326 119Q314 169 291 197"/>
-      <path d="M150 240Q188 202 228 239Q191 278 150 240ZM370 240Q332 202 292 239Q329 278 370 240Z"/>
-      <path d="M179 238 207 244M341 238 313 244M260 213V291M229 307Q260 335 291 307Q278 351 260 355Q242 351 229 307Z"/>
-      <path d="M197 378Q229 398 260 386Q291 398 323 378M218 414Q260 436 302 414"/>
-      <path d="M149 286Q107 288 85 321M371 286Q413 288 435 321M154 329Q111 344 95 378M366 329Q409 344 425 378"/>
-      <path d="M110 139 153 184M410 139 367 184M224 105 242 162M296 105 278 162M260 91V153"/>
-      <path d="M185 457 207 433M335 457 313 433M260 492V450"/>
-     </g>
-     <g fill="#b7d4df"><circle cx="207" cy="244" r="3.2"/><circle cx="313" cy="244" r="3.2"/><circle cx="260" cy="322" r="2.5"/></g>
-    </svg></svg></div>
-    <div class="visual-stamp">A<br><span>11</span></div>
-    <span class="visual-caption">A DIFFERENT POINT OF VIEW</span>
-    <span class="visual-coordinate">36°45' N<br>03°03' E</span>
+ <section class="home-hero">
+  <div class="hero-meta"><span>INDEPENDENT / EDITORIAL / CREATIVE</span><span>EST. MMXXVI&nbsp;&nbsp; — &nbsp;&nbsp;11</span></div>
+  <div class="hero-main">
+   <div class="hero-overline"><span>IDEAS THAT GO FURTHER</span><span>VOL. 01 / THE BEGINNING</span></div>
+   <h1 class="hero-title">ALVEN<span class="hero-period">.</span></h1>
+   <div class="hero-lower">
+    <div class="hero-signature"><span>11</span><p>BEYOND<br><i>THE OBVIOUS.</i></p></div>
+    <p class="hero-description">An independent identity built around knowledge, critical thinking and creation. Exploring what shapes our world — and what lies beneath the surface.</p>
+    <a class="discover-link" href="#identity" data-scroll="identity"><span>DISCOVER THE UNIVERSE</span><b>01 / 05</b></a>
    </div>
   </div>
-  <div class="hero-bottom"><span>INDEPENDENT / EDITORIAL / CREATIVE</span><a href="#identity" data-scroll="identity">SCROLL TO DISCOVER <b>↓</b></a><span>01 — 05</span></div>
- </div>
- <section class="editorial-section identity-section" id="identity">
-  <div class="section-rail"><span>01 / IDENTITY</span><span>WHAT IS ALVEN?</span></div>
-  <div class="identity-layout"><h2 class="display-heading">An identity<br>built to look <i>beyond.</i></h2><div class="identity-copy"><span class="large-index">A/11</span><p>ALVEN 11 is an independent editorial and creative identity exploring the ideas, systems and perspectives that shape our world.</p><p>It brings knowledge, critical thinking and creation together — through content, visual storytelling and projects with ambition.</p><small>NOT JUST WHAT YOU SEE. WHAT LIES BEHIND IT.</small></div></div>
+  <div class="hero-graphic" aria-hidden="true"><div class="graphic-ring ring-one"></div><div class="graphic-ring ring-two"></div><div class="graphic-ring ring-three"></div><div class="graphic-cross"></div><span class="graphic-index">A / 011</span><span class="graphic-caption">A DIFFERENT POINT OF VIEW</span></div>
+  <div class="hero-baseline"><span>QUESTION / UNDERSTAND / CREATE</span><span>ALVEN 11 — DIGITAL EDITION</span></div>
  </section>
- <section class="manifesto-band">
-  <div class="band-orbit"></div><div class="section-rail"><span>02 / THE VISION</span><span>BEYOND THE OBVIOUS</span></div>
-  <div class="manifesto-layout"><p class="eyebrow">A WAY OF LOOKING</p><h2>Look closer.<br><i>Think deeper.</i><br>Go beyond.</h2><div class="manifesto-note"><span>11 — THE PRINCIPLE</span><p>Question what is taken for granted. Understand the mechanisms. Discover perspectives that are easy to overlook.</p></div></div>
-  <div class="band-number">11</div>
- </section>
- <section class="editorial-section universe-section">
-  <div class="section-rail"><span>03 / EDITORIAL UNIVERSE</span><span>THREE DIRECTIONS</span></div>
-  <div class="universe-intro"><h2 class="display-heading">Explore<br><i>the subjects.</i></h2><p>Ideas explained. Strategies decoded.<br>Perspectives challenged.</p></div>
-  <div class="universe-list">
-   <a class="universe-entry business-entry" href="#business" data-route="business"><span class="entry-no">01</span><div class="entry-art business-art"><div class="art-grid"></div><div class="art-curve"></div><span>VALUE / 01</span></div><div class="entry-copy"><small>VALUE / ECONOMY / SYSTEMS</small><h3>Business<br><i>&amp; Finance.</i></h3><p>Understand value. Decode the systems behind business and money.</p></div><b class="entry-index">EXPLORE 01</b></a>
-   <a class="universe-entry marketing-entry" href="#marketing" data-route="marketing"><span class="entry-no">02</span><div class="entry-art marketing-art"><div class="signal signal-one"></div><div class="signal signal-two"></div><div class="signal signal-three"></div><span>INFLUENCE / 02</span></div><div class="entry-copy"><small>BRANDS / INFLUENCE / GROWTH</small><h3>Marketing<br><i>&amp; Strategy.</i></h3><p>Decode influence, perception, communication and strategic growth.</p></div><b class="entry-index">EXPLORE 02</b></a>
-   <a class="universe-entry others-entry" href="#others" data-route="others"><span class="entry-no">03</span><div class="entry-art others-art"><div class="other-sphere"></div><span>THOUGHT / 03</span></div><div class="entry-copy"><small>THOUGHT / HISTORY / DISCOVERY</small><h3>Others<span>.</span></h3><p>Curiosity beyond the boundaries of a single discipline.</p></div><b class="entry-index">EXPLORE 03</b></a>
+
+ <section class="identity-section" id="identity">
+  <div class="section-kicker"><span>01 — THE IDENTITY</span><span>WHAT IS ALVEN?</span></div>
+  <div class="identity-grid">
+   <h2>An identity<br>built to look <i>beyond.</i></h2>
+   <div class="identity-copy"><span class="vertical-mark">ALVEN / 11</span><p>ALVEN 11 is an independent editorial identity exploring ideas, systems and perspectives that shape our world.</p><p>It brings knowledge, critical thinking and creation together through documented content, visual storytelling and projects with ambition.</p><span class="identity-footnote">NOT JUST WHAT YOU SEE. WHAT LIES BEHIND IT.</span></div>
   </div>
-  <div class="editorial-note"><span>EDITORIAL FORMATS</span><p>Analyses <i>·</i> Educational series <i>·</i> Visual stories <i>·</i> Documented perspectives</p></div>
  </section>
- <section class="code-section">
-  <div class="section-rail"><span>04 / THE ALVEN CODE</span><span>IDENTITY SYSTEM</span></div>
-  <div class="code-grid"><article><span>01</span><h3>Curiosity</h3><p>Never stop asking what sits beneath the surface.</p></article><article><span>02</span><h3>Clarity</h3><p>Make complex subjects understandable without making them simplistic.</p></article><article><span>03</span><h3>Independence</h3><p>Think freely. Examine ideas. Build original perspectives.</p></article></div>
+
+ <section class="vision-section">
+  <div class="section-kicker"><span>02 — THE VISION</span><span>A WAY OF LOOKING</span></div>
+  <div class="vision-layout"><p class="vision-label">THE PRINCIPLE / 011</p><h2>Look closer.<br><i>Think deeper.</i><br>Go beyond.</h2><div class="vision-note"><span>BEYOND THE OBVIOUS</span><p>Question what is taken for granted. Understand the mechanisms. Explore perspectives that are easy to overlook.</p></div></div>
+  <div class="vision-watermark">11</div>
  </section>
- <section class="follow-section"><div class="section-rail"><span>05 / FOLLOW ALVEN</span><span>STAY CONNECTED</span></div><div class="follow-layout"><h2>Ideas don't<br><i>stay in one place.</i></h2><div><p>Follow the editorial universe across platforms.</p><div class="follow-links"><a href="https://www.instagram.com/alven.n11/" target="_blank" rel="noopener">Instagram <span>01</span></a><a href="https://www.tiktok.com/@alven.n11" target="_blank" rel="noopener">TikTok <span>02</span></a><a href="https://www.youtube.com/@alven.n11" target="_blank" rel="noopener">YouTube <span>03</span></a></div></div></div></section>
+
+ <section class="universes-section">
+  <div class="section-kicker"><span>03 — THE EDITORIAL UNIVERSE</span><span>THREE DIRECTIONS</span></div>
+  <div class="universe-heading"><h2>Explore<br><i>the subjects.</i></h2><p>Different disciplines.<br>One independent point of view.</p></div>
+  <a class="universe-row business-row" href="#business" data-route="business"><span class="universe-number">01</span><div class="universe-art art-business"><div class="art-coordinate">VALUE<br>01 / 11</div><div class="art-orbit"></div><div class="art-axis"></div><span>THE MECHANICS OF VALUE</span></div><div class="universe-content"><small>ECONOMY / COMPANIES / SYSTEMS</small><h3>Business<br><i>&amp; Finance.</i></h3><p>Understand value. Decode the systems behind business, money and economic decisions.</p></div><span class="universe-index">EXPLORE / 01</span></a>
+  <a class="universe-row marketing-row" href="#marketing" data-route="marketing"><span class="universe-number">02</span><div class="universe-art art-marketing"><div class="art-signal"></div><div class="art-signal second"></div><div class="art-signal third"></div><span>PERCEPTION / INFLUENCE</span></div><div class="universe-content"><small>BRANDS / INFLUENCE / GROWTH</small><h3>Marketing<br><i>&amp; Strategy.</i></h3><p>Explore positioning, communication, consumer behaviour and strategic growth.</p></div><span class="universe-index">EXPLORE / 02</span></a>
+  <a class="universe-row others-row" href="#others" data-route="others"><span class="universe-number">03</span><div class="universe-art art-others"><div class="art-sphere"></div><span>THOUGHT / HISTORY / DISCOVERY</span></div><div class="universe-content"><small>PHILOSOPHY / HISTORY / SCIENCE</small><h3>Others<span>.</span></h3><p>Curiosity beyond the boundaries of a single discipline.</p></div><span class="universe-index">EXPLORE / 03</span></a>
+ </section>
+
+ <section class="about-section" id="about">
+  <div class="section-kicker"><span>04 — ABOUT ALVEN</span><span>INDEPENDENT BY NATURE</span></div>
+  <div class="about-layout"><h2>Knowledge<br>meets <i>creation.</i></h2><div><p>ALVEN is not a personality-led platform. It is an independent space for ideas, perspectives and ventures — built to inform, question and create.</p><p>Its editorial work is grounded in research, clarity and a willingness to look beyond first impressions.</p><span class="about-signoff">ALVEN 11 / BEYOND THE OBVIOUS</span></div></div>
+ </section>
+
+ <section class="contact-section" id="contact">
+  <div class="section-kicker"><span>05 — CONTACT</span><span>OPEN CHANNEL</span></div>
+  <div class="contact-layout"><h2>Ideas begin<br><i>with a conversation.</i></h2><div class="contact-links"><a href="mailto:alvencollab@outlook.fr"><small>COMMERCIAL / COLLABORATIONS</small><span>alvencollab@outlook.fr</span></a><a href="mailto:alven11b72@gmail.com"><small>OTHER PROPOSALS</small><span>alven11b72@gmail.com</span></a><a href="https://wa.me/213780200871" target="_blank" rel="noopener"><small>DIRECT CONTACT</small><span>WhatsApp</span></a></div></div>
+ </section>
  <footer class="finale"><div><span>ALVEN 11 / BEYOND THE OBVIOUS</span><span>END OF TRANSMISSION — 011</span></div><h2>NOW YOU KNOW.</h2></footer>
 </section>
 
 <section class="page editorial-page business-page" id="business" data-page="business">
- <div class="page-masthead"><div class="page-serial">ALVEN EDITORIAL <b> / 01</b></div><div class="page-heading"><p class="eyebrow">VALUE / ECONOMY / SYSTEMS</p><h1>Business<br><i>&amp; Finance.</i></h1><p class="page-lede">Understand value. Decode the systems behind companies, markets, money and economic decisions.</p></div><div class="page-side-note">THE MECHANICS<br>OF VALUE — 011</div><div class="page-index">01 <span>—</span> 03</div></div>
- <div class="page-body"><div class="page-intro"><span>THE FIELD</span><h2>Understand<br>what creates <i>value.</i></h2><p>From business fundamentals to financial mechanisms, ALVEN explores how organisations operate, how value is created and how decisions shape outcomes.</p></div>
-  <div class="series-opening"><div class="series-top"><span>EDITORIAL SERIES / 001</span><span>BUSINESS &amp; FINANCE</span></div><div class="series-graphic"><div class="ledger-lines"></div><div class="ledger-number">01</div><div class="ledger-copy"><small>THE ESSENTIALS, DECODED</small><h2>Business<br><i>Decoded.</i></h2><p>A series that breaks down essential business concepts with clarity, context and visual explanations.</p></div><div class="ledger-seal">BD<br><b>11</b></div></div></div>
-  <div class="domus-feature"><div class="domus-meta"><span>MINI-SERIES / 001</span><span>CASE: DOMUS ELF</span></div><div class="domus-copy"><h2>Revenue<br><i>≠ Profit ≠ Cash.</i></h2><p>Three financial concepts. Three different realities. A practical breakdown through the DOMUS ELF showroom concept.</p><a href="#domus" data-route="domus">ENTER DOMUS ELF</a></div><div class="finance-visual"><div class="bar bar-one"><b>1,000,000</b><span>REVENUE</span></div><div class="bar bar-two"><b>800,000</b><span>COSTS</span></div><div class="bar bar-three"><b>200,000</b><span>PROFIT</span></div><div class="cash-line"><span>CASH AVAILABLE</span><b>50,000</b></div></div></div>
+ <header class="domain-hero domain-business"><div class="domain-top"><span>ALVEN EDITORIAL / 01</span><span>BUSINESS &amp; FINANCE</span></div><div class="domain-title"><p>VALUE / ECONOMY / SYSTEMS</p><h1>Business<br><i>&amp; Finance.</i></h1><div class="domain-intro"><span>01 — THE FIELD</span><p>Understand how value is created, how organisations operate and how financial decisions shape outcomes.</p></div></div><div class="domain-watermark">01</div><div class="domain-bottom"><span>ALVEN 11</span><span>THE MECHANICS OF VALUE</span></div></header>
+ <div class="domain-body">
+  <div class="field-statement"><span>THE EDITORIAL APPROACH</span><h2>Complex ideas.<br><i>Clear explanations.</i></h2><p>Business and finance, broken down through context, examples and visual storytelling. No unnecessary complexity. No empty simplification.</p></div>
+  <section class="business-decoded"><div class="series-index"><span>EDITORIAL SERIES</span><b>001</b></div><div class="series-content"><p>THE ESSENTIALS, DECODED</p><h2>Business<br><i>Decoded.</i></h2><span>A recurring series that explains the fundamentals behind business, finance and the systems that connect them.</span></div><div class="series-symbol">BD<span>11</span></div></section>
+  <section class="domus-teaser"><div class="teaser-top"><span>BUSINESS DECODED / MINI-SERIES 001</span><span>CASE STUDY — DOMUS ELF</span></div><div class="teaser-main"><div><p>THREE CONCEPTS. THREE DIFFERENT REALITIES.</p><h2>Revenue<br><i>≠ Profit ≠ Cash.</i></h2><span>A practical financial breakdown through a furniture showroom concept.</span><a href="#domus" data-route="domus">DISCOVER THE DOMUS ELF CASE</a></div><div class="finance-diagram"><div class="finance-row"><span>REVENUE</span><b>1,000,000</b><i style="--w:100%"></i></div><div class="finance-row"><span>COSTS</span><b>800,000</b><i style="--w:80%"></i></div><div class="finance-row"><span>PROFIT</span><b>200,000</b><i style="--w:20%"></i></div><div class="cash-note"><span>CASH AVAILABLE</span><b>50,000</b></div></div></div></section>
  </div>
 </section>
 
 <section class="page editorial-page marketing-page" id="marketing" data-page="marketing">
- <div class="page-masthead"><div class="page-serial">ALVEN EDITORIAL <b> / 02</b></div><div class="page-heading"><p class="eyebrow">BRANDS / INFLUENCE / GROWTH</p><h1>Marketing<br><i>&amp; Strategy.</i></h1><p class="page-lede">Decode influence. Explore brands, communication, consumer behaviour and strategic growth.</p></div><div class="page-side-note">PERCEPTION<br>MEETS STRATEGY — 011</div><div class="page-index">02 <span>—</span> 03</div></div>
- <div class="page-body"><div class="page-intro"><span>THE FIELD</span><h2>Understand<br>how influence <i>works.</i></h2><p>Marketing is more than visibility. It is positioning, perception, communication and the strategic choices that connect an organisation with its audience.</p></div><div class="marketing-statement"><span>THE STRATEGIC LENS</span><h2>Attention is<br><i>not the objective.</i></h2><p>Relevance is. The work begins long before a campaign goes live.</p><div class="statement-mark">M/11</div></div><div class="project-callout"><span>PROJECT / CONTENT STUDIO</span><h2>GATE<br><i>CONTENT.</i></h2><p>A social media marketing agency concept focused on content, digital presence and brand development.</p><a href="#gate" data-route="gate">DISCOVER GATE CONTENT</a></div></div>
+ <header class="domain-hero domain-marketing"><div class="domain-top"><span>ALVEN EDITORIAL / 02</span><span>MARKETING &amp; STRATEGY</span></div><div class="domain-title"><p>BRANDS / INFLUENCE / GROWTH</p><h1>Marketing<br><i>&amp; Strategy.</i></h1><div class="domain-intro"><span>02 — THE FIELD</span><p>Positioning, perception, communication and the strategic decisions behind meaningful growth.</p></div></div><div class="domain-watermark">02</div><div class="domain-bottom"><span>ALVEN 11</span><span>PERCEPTION MEETS STRATEGY</span></div></header>
+ <div class="domain-body marketing-body"><div class="field-statement"><span>THE STRATEGIC LENS</span><h2>Attention is<br><i>not the objective.</i></h2><p>Marketing &amp; Strategy is part of the ALVEN editorial universe. Its content and series will be developed in a later phase.</p></div><div class="coming-line"><span>02 / 05</span><p>THIS CHAPTER IS<br><i>STILL TAKING SHAPE.</i></p><span>ALVEN 11</span></div></div>
 </section>
 
 <section class="page editorial-page others-page" id="others" data-page="others">
- <div class="page-masthead"><div class="page-serial">ALVEN EDITORIAL <b> / 03</b></div><div class="page-heading"><p class="eyebrow">THOUGHT / HISTORY / DISCOVERY</p><h1>Others<span>.</span></h1><p class="page-lede">Because curiosity does not belong to one discipline.</p></div><div class="page-side-note">WIDEN THE LENS<br>— 011</div><div class="page-index">03 <span>—</span> 03</div></div>
- <div class="page-body"><div class="others-intro"><span>THREE FIELDS / ONE CURIOSITY</span><p>Explore the ideas, events and discoveries that help us understand the world from different angles.</p></div><div class="topic-list"><article><span>01 / REASON</span><h2>Philosophy</h2><p>Ideas, reasoning, ethics and the questions behind the way we think.</p><b>01</b></article><article><span>02 / CIVILISATION</span><h2>History &amp; Society</h2><p>Events, institutions, cultures and the forces that shape societies.</p><b>02</b></article><article><span>03 / EVIDENCE</span><h2>Science &amp; Reality</h2><p>Scientific discoveries, evidence and the mechanisms of the natural world.</p><b>03</b></article></div></div>
+ <header class="domain-hero domain-others"><div class="domain-top"><span>ALVEN EDITORIAL / 03</span><span>OTHERS</span></div><div class="domain-title"><p>THOUGHT / HISTORY / DISCOVERY</p><h1>Others<span>.</span></h1><div class="domain-intro"><span>03 — THE OPEN FIELD</span><p>Because curiosity does not belong to one discipline.</p></div></div><div class="domain-watermark">03</div><div class="domain-bottom"><span>ALVEN 11</span><span>WIDEN THE LENS</span></div></header>
+ <div class="domain-body"><div class="field-statement"><span>THREE FIELDS / ONE CURIOSITY</span><h2>Look at the world<br><i>from every angle.</i></h2><p>Ideas, events and discoveries that help us understand the world beyond familiar categories.</p></div><div class="others-fields"><article><span>01 / REASON</span><h2>Philosophy</h2><p>Reasoning, ethics, ideas and the questions behind the way we think.</p></article><article><span>02 / CIVILISATION</span><h2>History &amp; Society</h2><p>Events, cultures and institutions — and the forces that shape societies.</p></article><article><span>03 / EVIDENCE</span><h2>Science &amp; Reality</h2><p>Scientific discoveries, evidence and the mechanisms of the natural world.</p></article></div></div>
 </section>
 
-<section class="page project-page domus-page" id="domus" data-page="domus">
- <div class="project-hero domus-project-hero"><span class="eyebrow">ALVEN PROJECT / 01</span><div class="project-title-lockup"><h1>DOMUS<br><i>ELF.</i></h1><p>Furniture / Space / Design</p></div><div class="project-hero-art"><div class="room-frame"></div><div class="room-object object-a"></div><div class="room-object object-b"></div><div class="room-caption">A SPACE TO EXPERIENCE DESIGN</div></div><span class="project-index">PROJECT 001</span></div>
- <div class="project-body"><div class="section-rail"><span>THE CONCEPT</span><span>FURNITURE EXHIBITION SHOWROOM</span></div><div class="project-description"><h2>A space to<br>experience <i>design.</i></h2><p>DOMUS ELF is a project for an exhibition showroom dedicated to furniture. A curated space where design, materials and functional living meet — presenting furniture in an environment built around discovery and experience.</p></div><div class="collab-strip"><span>OPEN CALL / COLLABORATION</span><div><h3>Build the space<br><i>with us.</i></h3><p>ALVEN is looking for collaborators and potential co-founders to help bring DOMUS ELF to life.</p><a href="https://www.instagram.com/domuself/" target="_blank" rel="noopener">VISIT DOMUS ELF INSTAGRAM</a></div></div></div>
+<section class="page domus-page" id="domus" data-page="domus">
+ <header class="domus-hero"><div class="domain-top"><span>ALVEN / SELECTED PROJECT</span><span>PROJECT 001 — DOMUS ELF</span></div><div class="domus-title"><p>FURNITURE / SPACE / DESIGN</p><h1>DOMUS<br><i>ELF.</i></h1><span>A showroom concept built around the experience of furniture and design.</span></div><div class="domus-visual"><div class="room-outline"></div><div class="room-plane plane-one"></div><div class="room-plane plane-two"></div><div class="room-object"></div><div class="room-caption">A SPACE TO EXPERIENCE DESIGN / 011</div></div><div class="domain-bottom"><span>ALVEN 11</span><span>PROJECT IN DEVELOPMENT</span></div></header>
+ <div class="domus-body"><div class="domus-description"><span>THE CONCEPT</span><h2>A space to<br>experience <i>design.</i></h2><p>DOMUS ELF is an exhibition showroom concept dedicated to furniture. A curated environment where design, materials and functional living meet — presenting furniture through an experience built around discovery.</p></div><div class="domus-open-call"><span>OPEN CALL / COLLABORATION</span><div><h2>Build the space<br><i>with us.</i></h2><p>ALVEN is looking for collaborators and potential co-founders to help develop DOMUS ELF and bring the showroom concept to life.</p><a href="mailto:alvencollab@outlook.fr?subject=DOMUS%20ELF%20—%20Collaboration">DISCUSS A COLLABORATION</a></div></div></div>
+ <footer class="finale"><div><span>ALVEN 11 / DOMUS ELF</span><span>PROJECT 001</span></div><h2>NOW YOU KNOW.</h2></footer>
 </section>
-
-<section class="page project-page gate-page" id="gate" data-page="gate">
- <div class="project-hero gate-project-hero"><span class="eyebrow">ALVEN PROJECT / 02</span><div class="project-title-lockup"><h1>GATE<br><i>CONTENT.</i></h1><p>Content / Digital / Strategy</p></div><div class="gate-hero-art"><div class="gate-glyph">G<span>/</span></div><div class="gate-orbit"></div><small>THE PORTAL TO WHAT'S NEXT</small></div><span class="project-index">PROJECT 002</span></div>
- <div class="project-body"><div class="section-rail"><span>THE AGENCY</span><span>SOCIAL MEDIA / CONTENT / STRATEGY</span></div><div class="project-description"><h2>Content with<br><i>direction.</i></h2><p>GATE CONTENT is an SMMA concept built around social media management, content creation, video editing, branding and marketing strategy — helping brands develop a clearer and stronger digital presence.</p></div><div class="collab-strip gate-collab"><span>OPEN CALL / COLLABORATION</span><div><h3>Let's build<br><i>what's next.</i></h3><p>ALVEN is looking for collaborators and potential co-founders to develop the agency and its services.</p><a href="https://www.instagram.com/gatecontent1/" target="_blank" rel="noopener">VISIT GATE CONTENT INSTAGRAM</a></div></div></div>
-</section>
-
-<section class="page projects-page" id="projects" data-page="projects">
- <div class="projects-heading"><span class="eyebrow">ALVEN / VENTURE UNIVERSE</span><h1>Selected<br><i>projects.</i></h1><p>A growing ecosystem of ideas, brands and business concepts.</p><span class="project-index">PORTFOLIO / 011</span></div>
- <div class="projects-body"><div class="section-rail"><span>PROJECTS IN DEVELOPMENT</span><span>COLLABORATORS / INVESTORS</span></div><div class="venture-list">
-  <a href="#viktor" data-route="viktor"><span>01</span><div><h2>VIKTOR</h2><p>Grooming &amp; personal care</p></div><small>BRAND CONCEPT</small></a>
-  <a href="#alven-clo" data-route="alven-clo"><span>02</span><div><h2>ALVEN CLO</h2><p>Clothing &amp; fashion</p></div><small>FASHION</small></a>
-  <a href="#domus" data-route="domus"><span>03</span><div><h2>DOMUS ELF</h2><p>Furniture exhibition showroom</p></div><small>SPATIAL DESIGN</small></a>
-  <a href="#gate" data-route="gate"><span>04</span><div><h2>GATE CONTENT</h2><p>Social media marketing agency</p></div><small>CREATIVE STUDIO</small></a>
-  <a href="#nazven" data-route="nazven"><span>05</span><div><h2>NAZVEN GLOBAL TRADE</h2><p>International trade &amp; B2B intermediation</p></div><small>TRADE</small></a>
- </div><div class="collab-strip"><span>BUILD THE NEXT CHAPTER</span><div><h3>Ideas need<br><i>the right people.</i></h3><p>ALVEN is open to serious collaborators, co-founders and investors interested in developing these projects.</p><a href="#contact" data-route="contact">DISCUSS A PROJECT</a></div></div></div>
-</section>
-
-<section class="page simple-project" id="viktor" data-page="viktor"><div class="simple-hero"><span class="eyebrow">ALVEN PROJECT / 03</span><h1>VIKTOR<span>.</span></h1><p>A grooming and personal-care product brand concept.</p></div><div class="simple-body"><h2>Personal care.<br><i>Distinct identity.</i></h2><p>VIKTOR is a grooming brand concept built around practical personal-care products and a strong, recognisable visual identity.</p><div class="collab-strip"><span>OPEN CALL</span><div><h3>Seeking<br><i>partners.</i></h3><p>ALVEN welcomes collaborators and investors interested in developing the brand.</p><a href="#contact" data-route="contact">GET IN TOUCH</a></div></div></div></section>
-<section class="page simple-project" id="alven-clo" data-page="alven-clo"><div class="simple-hero"><span class="eyebrow">ALVEN PROJECT / 04</span><h1>ALVEN<br><i>CLO.</i></h1><p>A clothing and fashion brand concept.</p></div><div class="simple-body"><h2>Wear the<br><i>identity.</i></h2><p>ALVEN CLO is the fashion direction of the ALVEN universe, exploring clothing, visual identity and product design.</p><div class="collab-strip"><span>OPEN CALL</span><div><h3>Seeking<br><i>partners.</i></h3><p>ALVEN welcomes collaborators and investors interested in developing the brand.</p><a href="#contact" data-route="contact">GET IN TOUCH</a></div></div></div></section>
-<section class="page simple-project" id="nazven" data-page="nazven"><div class="simple-hero"><span class="eyebrow">ALVEN PROJECT / 05</span><h1>NAZVEN<br><i>GLOBAL TRADE.</i></h1><p>International trade and B2B intermediation.</p></div><div class="simple-body"><h2>Connecting<br><i>opportunities.</i></h2><p>NAZVEN Global Trade is a business concept focused on international trade, commercial intermediation and B2B opportunities.</p><div class="collab-strip"><span>OPEN CALL</span><div><h3>Seeking<br><i>partners.</i></h3><p>ALVEN welcomes collaborators and investors interested in developing the project.</p><a href="#contact" data-route="contact">GET IN TOUCH</a></div></div></div></section>
-
-<section class="page info-page" id="about" data-page="about"><div class="simple-hero about-hero"><span class="eyebrow">A NOTE ON ALVEN</span><h1>Independent<br><i>by nature.</i></h1><p>ALVEN 11 is an independent editorial and creative identity. It is a platform for ideas, perspectives and projects — not a personality-led brand.</p></div><div class="simple-body"><div class="section-rail"><span>THE VISION</span><span>BEYOND THE OBVIOUS</span></div><div class="project-description"><h2>Knowledge meets<br><i>creation.</i></h2><p>ALVEN exists to explore subjects with curiosity, communicate them with clarity and create projects with long-term potential. Its editorial universe spans business, marketing, philosophy, history, society, science and reality. Its creative universe develops brands and ventures with people who share the ambition to build.</p></div><div class="topic-list compact"><article><span>THE NUMBER</span><h2>11</h2><p>A recurring signature and structural motif within the identity.</p></article><article><span>THE SYMBOL</span><h2>The Tiger</h2><p>An occasional symbol of character. Present with restraint, never as a dominant mascot.</p></article><article><span>THE PRINCIPLE</span><h2>Beyond the Obvious</h2><p>Question what is taken for granted. Look for the deeper mechanism.</p></article></div></div></section>
-<section class="page info-page" id="contact" data-page="contact"><div class="simple-hero contact-hero"><span class="eyebrow">OPEN CHANNEL / ALVEN 11</span><h1>Let's<br><i>connect.</i></h1><p>For collaborations, commercial opportunities, project development and other proposals.</p></div><div class="simple-body"><div class="contact-list"><a href="https://wa.me/213780200871"><span>WHATSAPP</span><h2>+213 780 200 871</h2><small>START A CONVERSATION</small></a><a href="mailto:alvencollab@outlook.fr"><span>COMMERCIAL / PARTNERSHIPS</span><h2>alvencollab@outlook.fr</h2><p>Commercial proposals, professional partnerships, collaborations and business opportunities.</p></a><a href="mailto:alven11b72@gmail.com"><span>PRIVATE / NON-COMMERCIAL</span><h2>alven11b72@gmail.com</h2><p>Personal proposals and non-commercial messages.</p></a></div></div></section>
 </main>
+
 <div class="social-dock" aria-label="ALVEN social networks"><a href="https://www.instagram.com/alven.n11/" target="_blank" rel="noopener" aria-label="Instagram">IG</a><a href="https://www.tiktok.com/@alven.n11" target="_blank" rel="noopener" aria-label="TikTok">TK</a><a href="https://www.youtube.com/@alven.n11" target="_blank" rel="noopener" aria-label="YouTube">YT</a></div>
-<div class="sound-control"><button id="soundButton" aria-label="Play or pause music" aria-pressed="false"><span>♫</span><b id="soundLabel">PLAY MUSIC</b></button><small>70%</small></div>
-<div class="music-panel" id="musicPlayerPanel"><div><span>NOW PLAYING</span><span>VOLUME 70%</span></div><div id="ytPlayer"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 <script src="app.js"></script>
-<script type="module" src="tiger.js"></script>
-</body></html>
+</body>
+</html>
