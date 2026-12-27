@@ -8,6 +8,24 @@ menuButton.addEventListener('click',()=>menuToggle(!menu.classList.contains('ope
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menuToggle(false)});
 window.addEventListener('popstate',()=>showPage(location.hash.slice(1)||'home',false));
 const initial=location.hash.slice(1);if(initial)showPage(initial,false);
+// Gentle pointer response for the original tiger engraving.
+const tiger=document.querySelector('.tiger-drawing');
+const art=document.querySelector('.hero-art');
+if(tiger&&art&&window.matchMedia('(pointer:fine)').matches){
+ art.addEventListener('pointermove',e=>{
+  const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  tiger.style.transform='translate3d('+(-x*13)+'px,'+(-y*11)+'px,0) rotateY('+(x*5)+'deg) rotateX('+(-y*4)+'deg)';
+ });
+ art.addEventListener('pointerleave',()=>{tiger.style.transform='translate3d(0,0,0) rotateY(0) rotateX(0)'});
+}
+// Soft entrance for editorial sections as they enter the viewport.
+const revealTargets=document.querySelectorAll('.home-section,.vision-band,.social-section,.page-content');
+if('IntersectionObserver' in window){
+ const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('in-view');revealObserver.unobserve(entry.target);}
+ }),{threshold:.12});
+ revealTargets.forEach(el=>revealObserver.observe(el));
+}
 const soundButton=document.getElementById('soundButton'),soundLabel=document.getElementById('soundLabel'),musicPanel=document.getElementById('musicPlayerPanel');
 let ytPlayer=null,ytReady=false,playRequested=false,playing=false;
 window.onYouTubeIframeAPIReady=function(){
