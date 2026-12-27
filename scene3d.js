@@ -100,4 +100,40 @@ mountScene('tiger3D',tigerScene,5.6);
 mountScene('identity3D',identityScene,6.8);
 mountScene('razor3D',razorScene,6.4);
 
+
+function domusScene(g){
+ const wall=new THREE.MeshStandardMaterial({color:0xaaa294,roughness:.82}),floor=new THREE.MeshStandardMaterial({color:0x554f48,roughness:.72}),fabric=new THREE.MeshStandardMaterial({color:0x777b78,roughness:.92}),wood=new THREE.MeshStandardMaterial({color:0x75583d,roughness:.58}),metal=new THREE.MeshStandardMaterial({color:0xb5a27f,metalness:.68,roughness:.3});
+ const ground=new THREE.Mesh(new THREE.BoxGeometry(5.2,.12,4.1),floor);ground.position.y=-1.35;g.add(ground);
+ const back=new THREE.Mesh(new THREE.BoxGeometry(5.2,3.1,.12),wall);back.position.set(0,.2,-1.95);g.add(back);
+ const side=new THREE.Mesh(new THREE.BoxGeometry(.12,3.1,3.9),wall);side.position.set(-2.55,.2,0);g.add(side);
+ const sofaBase=new THREE.Mesh(new THREE.BoxGeometry(2.15,.48,.82),fabric);sofaBase.position.set(-.35,-.72,-.65);g.add(sofaBase);
+ const sofaBack=new THREE.Mesh(new THREE.BoxGeometry(2.15,.78,.28),fabric);sofaBack.position.set(-.35,-.18,-1.02);g.add(sofaBack);
+ for(const x of [-1.25,.55]){const arm=new THREE.Mesh(new THREE.BoxGeometry(.28,.65,.88),fabric);arm.position.set(x,-.38,-.65);g.add(arm);}
+ const tableTop=new THREE.Mesh(new THREE.CylinderGeometry(.72,.72,.1,48),wood);tableTop.position.set(.55,-.67,.25);g.add(tableTop);
+ const leg=new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,.65,16),metal);leg.position.set(.55,-1.02,.25);g.add(leg);
+ const lampStem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,1.35,16),metal);lampStem.position.set(1.75,-.55,-.55);g.add(lampStem);
+ const shade=new THREE.Mesh(new THREE.CylinderGeometry(.34,.19,.38,32,1,true),wood);shade.position.set(1.75,.28,-.55);g.add(shade);
+ const rug=new THREE.Mesh(new THREE.BoxGeometry(2.9,.025,1.75),new THREE.MeshStandardMaterial({color:0x9b9182,roughness:1}));rug.position.set(.1,-1.27,.35);g.add(rug);
+}
+function gateScene(g){
+ const dark=new THREE.MeshStandardMaterial({color:0x17191d,metalness:.58,roughness:.3}),blue=new THREE.MeshStandardMaterial({color:0x9bb4d8,metalness:.48,roughness:.24,emissive:0x17243b,emissiveIntensity:.35}),pale=new THREE.MeshStandardMaterial({color:0xd9dce2,metalness:.35,roughness:.3});
+ for(let i=0;i<4;i++){const w=2.6-i*.34,h=3.35-i*.38,frame=new THREE.Mesh(new THREE.BoxGeometry(w,h,.16),i===0?dark:blue);frame.position.set(0,0,-i*.32);g.add(frame);const inner=new THREE.Mesh(new THREE.BoxGeometry(w-.18,h-.18,.17),dark);inner.position.set(0,0,-i*.32+.09);inner.scale.set(.86,.88,.35);g.add(inner);}
+ const floor=new THREE.Mesh(new THREE.BoxGeometry(4.8,.08,3.2),dark);floor.position.set(0,-1.78,-.15);g.add(floor);
+ for(let i=0;i<5;i++){const beam=new THREE.Mesh(new THREE.BoxGeometry(.025,.025,2.4),pale);beam.position.set((i-2)*.22,-1.68,1.1);g.add(beam);}
+ const core=new THREE.Mesh(new THREE.OctahedronGeometry(.26,1),blue);core.position.set(0,.08,.45);g.add(core);
+}
+function goodsScene(g){
+ const black=new THREE.MeshStandardMaterial({color:0x17191e,metalness:.28,roughness:.58}),blue=new THREE.MeshStandardMaterial({color:0x647c9e,metalness:.3,roughness:.4}),ivory=new THREE.MeshStandardMaterial({color:0xd8d2c7,roughness:.42}),silver=new THREE.MeshStandardMaterial({color:0x9da6b2,metalness:.84,roughness:.2});
+ const plinth=new THREE.Mesh(new THREE.CylinderGeometry(2.05,2.05,.12,64),new THREE.MeshStandardMaterial({color:0x24262b,roughness:.7}));plinth.position.y=-1.38;g.add(plinth);
+ const box=new THREE.Mesh(new THREE.BoxGeometry(.95,1.12,.7),black);box.position.set(-.9,-.78,0);g.add(box);
+ const lid=new THREE.Mesh(new THREE.BoxGeometry(.98,.07,.73),silver);lid.position.set(-.9,-.19,0);g.add(lid);
+ const bottle=new THREE.Mesh(new THREE.CylinderGeometry(.22,.25,.9,32),blue);bottle.position.set(.1,-.88,.08);g.add(bottle);
+ const cap=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.18,24),silver);cap.position.set(.1,-.34,.08);g.add(cap);
+ const vessel=new THREE.Mesh(new THREE.CylinderGeometry(.38,.32,.72,40),ivory);vessel.position.set(1.12,-.96,-.05);g.add(vessel);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(.36,.025,8,40),silver);rim.rotation.x=Math.PI/2;rim.position.set(1.12,-.59,-.05);g.add(rim);
+}
+mountScene('domus3D',domusScene,7.4);
+mountScene('gate3D',gateScene,7.2);
+mountScene('goods3D',goodsScene,7.2);
+
 }
