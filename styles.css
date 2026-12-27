@@ -116,3 +116,21 @@ body.dark .metric-card{background:#ffffff08}
  .visual-footnote{grid-template-columns:1fr;gap:9px}
 }
 @media(prefers-reduced-motion:reduce){.metric-track i{transition:none}.business-visual .metric-track i{width:var(--bar)}}
+
+/* Interactive cash-flow lab */
+.cash-lab{margin-top:34px;padding:28px;background:#c8d5dc55;border:1px solid #557d9833;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.cash-lab-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-start}
+.cash-lab-head h4{font:clamp(29px,4vw,46px)/.98 var(--serif);letter-spacing:-.05em;margin:13px 0 0}
+.cash-lab-head h4 em{font-weight:400;color:#557d98}
+.lab-index{font:8px var(--mono);letter-spacing:.13em;color:var(--muted)}
+.cash-lab-controls label{display:flex;justify-content:space-between;gap:10px;font:11px var(--sans)}
+.cash-lab-controls output{font:17px var(--mono);color:#315d78}
+.cash-lab-controls input{width:100%;margin:22px 0 8px;accent-color:#527b98;cursor:pointer}
+.range-ends{display:flex;justify-content:space-between;font:8px var(--mono);color:var(--muted)}
+.lab-assumption{font-size:9px;line-height:1.7;color:var(--muted);margin:18px 0 0}
+.cash-lab-result{border-left:1px solid #557d9844;padding:7px 0 7px 25px}
+.cash-lab-result>span{font:8px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.cash-lab-result strong{display:block;font:clamp(27px,4vw,43px) var(--sans);letter-spacing:-.06em;margin:14px 0 8px;color:#557d98}
+.cash-lab-result strong.negative{color:#a24f4d}
+.cash-lab-result p{font-size:10px;line-height:1.7;color:var(--muted);margin:0}
+@media(max-width:700px){.cash-lab{grid-template-columns:1fr;padding:19px;gap:22px}.cash-lab-head{grid-column:auto}.cash-lab-result{border-left:0;border-top:1px solid #557d9844;padding:18px 0 0}}
