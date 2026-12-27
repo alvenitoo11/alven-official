@@ -241,3 +241,7 @@ body{background:var(--bg);color:var(--text);font-size:15px}
 
 /* Footer copyright in a neutral sans-serif */
 .site-footer>span{font-family:var(--sans)!important;font-weight:500!important;letter-spacing:.06em!important}
+
+
+/* Keep numeric zero unmistakably round in contact details */
+.contact-details>a>span{font-family:Arial,Helvetica,sans-serif!important;font-variant-numeric:lining-nums!important;font-feature-settings:normal!important;font-kerning:none!important}
