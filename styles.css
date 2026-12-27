@@ -134,3 +134,18 @@ body.dark .metric-card{background:#ffffff08}
 .cash-lab-result strong.negative{color:#a24f4d}
 .cash-lab-result p{font-size:10px;line-height:1.7;color:var(--muted);margin:0}
 @media(max-width:700px){.cash-lab{grid-template-columns:1fr;padding:19px;gap:22px}.cash-lab-head{grid-column:auto}.cash-lab-result{border-left:0;border-top:1px solid #557d9844;padding:18px 0 0}}
+
+
+/* Marketing case — Gate Content */
+.marketing-case{margin-top:42px;padding:24px;background:#722f34;color:#f3e9e4}
+.marketing-case-top{display:flex;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid #ffffff45;font:8px var(--mono);letter-spacing:.12em;color:#f0c9c2}
+.marketing-case-body{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding-top:35px}
+.marketing-case-body>div{max-width:440px}
+.marketing-case-body small{font:8px var(--mono);letter-spacing:.13em;color:#e6b9b3}
+.marketing-case-body h3{font:clamp(42px,6vw,72px)/.88 var(--serif);letter-spacing:-.06em;margin:17px 0}
+.marketing-case-body h3 em{font-weight:400;color:#e6b9b3}
+.marketing-case-body p{font-size:11px;line-height:1.8;color:#ead8d3;max-width:360px}
+.marketing-case-body>a{flex:none;padding:14px 17px;border:1px solid #ffffff70;text-decoration:none;color:#fff;font:8px var(--mono);letter-spacing:.12em;transition:background .2s,color .2s}
+.marketing-case-body>a:hover{background:#f3e9e4;color:#722f34}
+.marketing-footnote{display:inline-block;margin-top:28px;font:8px var(--mono);letter-spacing:.14em;color:#95696a}
+@media(max-width:800px){.marketing-case{margin-top:30px;padding:18px}.marketing-case-top{font-size:6px}.marketing-case-body{display:block;padding-top:26px}.marketing-case-body h3{font-size:52px}.marketing-case-body>a{display:inline-block;margin-top:16px}}
