@@ -21,7 +21,7 @@ if(stage&&canvas){
   const track=e=>{const r=stage.getBoundingClientRect();targetY=((e.clientX-r.left)/r.width-.5)*.42;targetX=-((e.clientY-r.top)/r.height-.5)*.24};
   stage.addEventListener('pointermove',track,{passive:true});
   stage.addEventListener('pointerleave',()=>{targetX=0;targetY=0});
-  new GLTFLoader().load('assets/tiger_head.glb',g=>{
+  new GLTFLoader().load(new URL('./assets/tiger_head.glb',import.meta.url).href,g=>{
     model=g.scene;
     const box=new THREE.Box3().setFromObject(model);
     const center=box.getCenter(new THREE.Vector3());
