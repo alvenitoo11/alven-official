@@ -3,6 +3,27 @@ const pages=[...document.querySelectorAll('[data-page]')];
 const menu=document.getElementById('menuPanel');
 const menuButton=document.getElementById('menuButton');
 const closeButton=document.getElementById('menuClose');
+const themeButton=document.getElementById('themeToggle');
+const themeLabel=themeButton?.querySelector('.theme-label');
+function applyTheme(theme){
+ const light=theme==='light';
+ document.documentElement.dataset.theme=light?'light':'dark';
+ if(themeButton){
+  themeButton.setAttribute('aria-pressed',String(light));
+  themeButton.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+  if(themeLabel)themeLabel.textContent=light?'DARK':'LIGHT';
+ }
+ const themeMeta=document.querySelector('meta[name="theme-color"]');
+ if(themeMeta)themeMeta.setAttribute('content',light?'#f7f7f4':'#030406');
+}
+let savedTheme='dark';
+try{savedTheme=localStorage.getItem('alven-theme')==='light'?'light':'dark'}catch(e){}
+applyTheme(savedTheme);
+themeButton?.addEventListener('click',()=>{
+ const next=document.documentElement.dataset.theme==='light'?'dark':'light';
+ applyTheme(next);
+ try{localStorage.setItem('alven-theme',next)}catch(e){}
+});
 let current='home';
 let transitioning=false;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
