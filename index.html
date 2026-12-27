@@ -1,105 +1,131 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#08090b" />
-  <meta name="description" content="ALVEN — Beyond the obvious. An independent editorial universe." />
-  <title>ALVEN — Beyond the Obvious</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eeeae2">
+<meta name="description" content="ALVEN — Independent editorial perspective on business, strategy and the world beyond.">
+<title>ALVEN — Beyond the Obvious</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body data-theme="home">
-  <div class="grain" aria-hidden="true"></div>
-  <header class="topbar">
-    <button class="wordmark" data-go="home" aria-label="ALVEN home">ALVEN<span>11</span></button>
-    <div class="top-meta"><span class="live-dot"></span><span id="scene-label">INDEPENDENT EDITORIAL UNIVERSE</span></div>
-    <div class="top-actions">
-      <button class="icon-button" id="sound-toggle" aria-label="Toggle sound" title="Sound">SOUND <span id="sound-state">OFF</span></button>
-      <button class="icon-button" id="theme-toggle" aria-label="Toggle light and dark mode" title="Toggle appearance">◐</button>
-      <button class="menu-button" id="menu-toggle" aria-expanded="false" aria-label="Open navigation"><i></i><i></i></button>
-    </div>
-  </header>
-  <main id="experience" aria-live="polite">
-    <section class="scene scene-home is-active" data-scene="home" aria-label="Home">
-      <div class="home-orbit orbit-one"></div><div class="home-orbit orbit-two"></div>
-      <div class="home-copy">
-        <p class="eyebrow"><span>VOL. 01</span><span>EST. 2026</span><span>ALGERIA / EVERYWHERE</span></p>
-        <h1>ALVEN<span class="title-period">.</span></h1>
-        <p class="home-subtitle">A different way to see<br><em>what's already there.</em></p>
-        <div class="home-bottom"><span class="micro">MOVE THROUGH IDEAS — NOT PAGES</span><span class="scroll-cue">EXPLORE <b>↘</b></span></div>
-      </div>
-      <div class="home-aside"><div class="vertical-index">AN INDEPENDENT POINT OF VIEW — 11</div><div class="tiger-stage"><div class="tiger-light"></div><div class="tiger-mark">11</div><div class="tiger-caption">THE UNSEEN<br>IS OFTEN THE IMPORTANT.</div></div></div>
-      <nav class="direction-grid" aria-label="Choose a direction">
-        <button class="direction-card" data-go="business"><span class="dir-no">01 / FIELD</span><strong>Business<br>& Finance</strong><span class="dir-arrow">↗</span></button>
-        <button class="direction-card" data-go="marketing"><span class="dir-no">02 / FIELD</span><strong>Marketing<br>& Strategy</strong><span class="dir-arrow">↗</span></button>
-        <button class="direction-card" data-go="projects"><span class="dir-no">03 / STUDIO</span><strong>Projects<br>& Experiments</strong><span class="dir-arrow">↗</span></button>
-        <button class="direction-card secondary-card" data-go="other"><span class="dir-no">04 / OTHER ANGLES</span><strong>Other<br>Topics</strong><span class="dir-arrow">↗</span></button>
-      </nav>
-      <div class="home-footer"><span>BEYOND THE OBVIOUS</span><span>SCROLL OR DRAG TO EXPLORE</span><span>01 — 11</span></div>
-    </section>
-    <section class="scene scene-field" data-scene="business" aria-label="Business and Finance">
-      <div class="scene-number">01</div><div class="field-layout">
-        <div class="field-heading"><p class="eyebrow">FIELD NOTES / 01</p><h2>Business<br><em>& Finance.</em></h2><p class="intro">Understand the systems behind value, money, markets and decisions.</p><div class="field-links"><button class="text-link" data-go="series">EXPLORE SERIES <span>↗</span></button><button class="text-link" data-go="videos">WATCH FILMS <span>↗</span></button></div></div>
-        <div class="field-art business-art"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-word">VALUE<br>IS A<br>SYSTEM.</div><div class="art-foot">CAPITAL / STRUCTURE / DECISIONS</div></div>
-      </div><div class="scene-bottom"><span>01 — BUSINESS & FINANCE</span><span>DRAG / SWIPE TO MOVE</span></div>
-    </section>
-    <section class="scene scene-field" data-scene="marketing" aria-label="Marketing and Strategy">
-      <div class="scene-number">02</div><div class="field-layout">
-        <div class="field-heading"><p class="eyebrow">FIELD NOTES / 02</p><h2>Marketing<br><em>& Strategy.</em></h2><p class="intro">Decode attention, positioning, persuasion and the mechanics of growth.</p><div class="field-links"><button class="text-link" data-go="series">EXPLORE SERIES <span>↗</span></button><button class="text-link" data-go="videos">WATCH FILMS <span>↗</span></button></div></div>
-        <div class="field-art marketing-art"><div class="red-disc"></div><div class="red-line"></div><div class="art-word">ATTENTION<br>IS A<br>CURRENCY.</div><div class="art-foot">CULTURE / DESIRE / POSITIONING</div></div>
-      </div><div class="scene-bottom"><span>02 — MARKETING & STRATEGY</span><span>DRAG / SWIPE TO MOVE</span></div>
-    </section>
-    <section class="scene scene-projects" data-scene="projects" aria-label="Projects">
-      <div class="projects-head"><div><p class="eyebrow">THE STUDIO / SELECTED WORK</p><h2>Ideas in<br><em>motion.</em></h2></div><p class="intro">Experiments, concepts and independent projects. An evolving archive.</p></div>
-      <div class="project-track">
-        <article class="project-card domus"><div class="project-index">PROJECT 001</div><div class="project-visual"><span class="domus-symbol">D<span>·</span>E</span><span class="project-stamp">DOMUS<br>ELF</span></div><div class="project-info"><div><h3>DOMUS ELF</h3><p>Business, objects & the value behind them.</p></div><span>↗</span></div></article>
-        <article class="project-card eleven"><div class="project-index">FORMAT 001</div><div class="project-visual"><span class="eleven-big">11</span><span class="eleven-small">ELEVEN<br>THINGS</span></div><div class="project-info"><div><h3>ELEVEN THINGS</h3><p>Eleven observations. One subject. New angles.</p></div><span>↗</span></div></article>
-        <article class="project-card future"><div class="project-index">NEXT / OPEN SLOT</div><div class="project-visual"><span class="future-plus">+</span><span class="future-copy">ROOM FOR<br>WHAT'S NEXT</span></div><div class="project-info"><div><h3>IN DEVELOPMENT</h3><p>The archive grows with every new idea.</p></div><span>↗</span></div></article>
-      </div><div class="scene-bottom"><span>03 — PROJECTS & EXPERIMENTS</span><span>HORIZONTAL TRACK <b>↔</b></span></div>
-    </section>
-    <section class="scene scene-other" data-scene="other" aria-label="Other topics">
-      <div class="other-intro"><p class="eyebrow">BEYOND THE MAIN FIELDS / 11</p><h2>Other<br><em>angles.</em></h2><p class="intro">A wider lens on the world. Different disciplines, connected by curiosity.</p></div>
-      <div class="topic-list"><button><span>03</span><strong>Philosophy</strong><i>Questions beneath the obvious</i><b>↗</b></button><button><span>04</span><strong>History & Society</strong><i>Patterns, people and power</i><b>↗</b></button><button><span>05</span><strong>Science & Reality</strong><i>Evidence, nature and the unknown</i><b>↗</b></button></div>
-      <div class="scene-bottom"><span>04 — OTHER TOPICS</span><span>ONE WORLD / MANY LENSES</span></div>
-    </section>
-    <section class="scene scene-series" data-scene="series" aria-label="Series">
-      <div class="content-head"><p class="eyebrow">THE INDEX / RECURRING FORMATS</p><h2>Follow the<br><em>thread.</em></h2><p class="intro">A growing collection of recurring editorial series.</p></div>
-      <div class="series-list"><article><span>01</span><div><h3>Business Decoded</h3><p>Concepts behind how business actually works.</p></div><b>↗</b></article><article><span>02</span><div><h3>Eleven Things</h3><p>Eleven details that change how you see a subject.</p></div><b>↗</b></article><article><span>03</span><div><h3>New series</h3><p>More formats will appear here as they are published.</p></div><b>+</b></article></div>
-      <div class="scene-bottom"><span>05 — SERIES</span><span>AN EXPANDING INDEX</span></div>
-    </section>
-    <section class="scene scene-videos" data-scene="videos" aria-label="Videos">
-      <div class="content-head"><p class="eyebrow">MOVING IMAGE / ALVEN FILMS</p><h2>Watch the<br><em>thinking.</em></h2><p class="intro">Three published films. More will be added as the archive develops.</p></div>
-      <div class="video-track"><a class="video-card" href="https://www.instagram.com/alven.n11/" target="_blank" rel="noreferrer"><span class="play">▶</span><span class="video-no">FILM 001</span><strong>TEASER</strong><small>OPEN ON INSTAGRAM ↗</small></a><a class="video-card" href="https://www.instagram.com/alven.n11/" target="_blank" rel="noreferrer"><span class="play">▶</span><span class="video-no">FILM 002</span><strong>WHO IS<br>ALVEN?</strong><small>OPEN ON INSTAGRAM ↗</small></a><a class="video-card" href="https://www.instagram.com/alven.n11/" target="_blank" rel="noreferrer"><span class="play">▶</span><span class="video-no">FILM 003</span><strong>DOMUS ELF</strong><small>OPEN ON INSTAGRAM ↗</small></a></div>
-      <div class="scene-bottom"><span>06 — VIDEOS</span><span>THREE FILMS / ARCHIVE IN PROGRESS</span></div>
-    </section>
-    <section class="scene scene-about" data-scene="about" aria-label="About ALVEN">
-      <div class="about-mark">A<span>11</span></div><div class="about-copy"><p class="eyebrow">THE IDEA BEHIND THE NAME</p><h2>Look again.<br><em>Think further.</em></h2><p>ALVEN is an independent editorial identity exploring business, strategy, philosophy, history and science. It looks beyond first impressions, connects ideas and questions what is usually taken for granted.</p><p class="about-motto">BEYOND THE OBVIOUS.</p><div class="contact-row"><a href="https://www.instagram.com/alven.n11/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="mailto:alvencollab@outlook.fr">COLLABORATIONS ↗</a></div></div>
-      <div class="scene-bottom"><span>07 — ABOUT ALVEN</span><span>NOW YOU KNOW.</span></div>
-    </section>
-  </main>
-  <aside class="nav-drawer" id="nav-drawer" aria-hidden="true"><div class="drawer-head"><span>CHOOSE YOUR DIRECTION</span><button id="menu-close" aria-label="Close navigation">×</button></div><nav><button data-go="home"><span>00</span>Home</button><button data-go="business"><span>01</span>Business & Finance</button><button data-go="marketing"><span>02</span>Marketing & Strategy</button><button data-go="projects"><span>03</span>Projects</button><button data-go="other"><span>04</span>Other Topics</button><button data-go="series"><span>05</span>Series</button><button data-go="videos"><span>06</span>Videos</button><button data-go="about"><span>07</span>About ALVEN</button></nav><p>ALVEN — BEYOND THE OBVIOUS</p></aside>
-  <nav class="social-float" aria-label="ALVEN social media">
-    <a class="social-link" href="https://www.instagram.com/alven.n11/" target="_blank" rel="noopener noreferrer" aria-label="ALVEN on Instagram" title="Instagram">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.1"/><circle cx="12" cy="12" r="4.1"/><circle class="social-fill" cx="17.8" cy="6.4" r="1.15"/></svg>
-    </a>
-    <a class="social-link" href="https://www.tiktok.com/@alven.n11" target="_blank" rel="noopener noreferrer" aria-label="ALVEN on TikTok" title="TikTok">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 3v11.1a4.1 4.1 0 1 1-3.5-4.05"/><path d="M14.2 3c.45 2.7 2.05 4.35 4.8 4.75"/></svg>
-    </a>
-    <a class="social-link" href="https://x.com/alven_n11" target="_blank" rel="noopener noreferrer" aria-label="ALVEN on X" title="X">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20M4 4h4.2L20 20h-4.2z"/></svg>
-    </span>
-    <span class="social-link is-pending" aria-label="LinkedIn profile not configured" title="LinkedIn — profil à renseigner">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v10M5 5.2v.1M10 19v-6a3 3 0 0 1 6 0v6M10 9v10"/></svg>
-    </a>
-    <a class="social-link" href="https://youtube.com/@alven.n11" target="_blank" rel="noopener noreferrer" aria-label="ALVEN on YouTube" title="YouTube">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.2a2.6 2.6 0 0 0-1.8-1.85C17.6 4.9 12 4.9 12 4.9s-5.6 0-7.2.45A2.6 2.6 0 0 0 3 7.2a27 27 0 0 0-.45 4.8A27 27 0 0 0 3 16.8a2.6 2.6 0 0 0 1.8 1.85c1.6.45 7.2.45 7.2.45s5.6 0 7.2-.45a2.6 2.6 0 0 0 1.8-1.85 27 27 0 0 0 .45-4.8A27 27 0 0 0 21 7.2z"/><path d="m10 9 5 3-5 3z"/></svg>
-    </a>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="ALVEN home">ALVEN<span class="brand-eleven">11</span></a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#business">Business</a><a href="#marketing">Marketing</a><a href="#others">Others</a><a href="#about">About</a>
   </nav>
-  <div class="progress"><span id="progress-bar"></span></div>
-  <div class="mobile-hint" id="mobile-hint">SWIPE TO EXPLORE <span>↔</span></div>
-  <script src="app.js"></script>
+  <div class="header-tools">
+    <button class="tool-button" id="theme-toggle" aria-label="Switch colour theme">◐ <span>MODE</span></button>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<section class="hero section-wrap" id="home">
+  <div class="hero-topline"><span>INDEPENDENT EDITORIAL PLATFORM</span><span>VOL. 01&nbsp; / &nbsp;2026</span></div>
+  <div class="hero-main">
+    <div class="hero-copy">
+      <p class="kicker"><span class="kicker-line"></span> A DIFFERENT POINT OF VIEW</p>
+      <h1>ALVEN<span class="hero-dot">.</span></h1>
+      <div class="hero-subline"><p>Look beyond<br><em>the obvious.</em></p><span class="hero-index">11<br><small>IDEAS / PERSPECTIVES</small></span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-orbit orbit-c"></div>
+      <div class="art-core"><span>A</span><small>11</small></div>
+      <span class="art-note note-top">OBSERVE / QUESTION</span><span class="art-note note-bottom">THINK / CONNECT</span>
+    </div>
+  </div>
+  <div class="hero-bottom"><span>AN EDITORIAL UNIVERSE</span><a href="#directions">EXPLORE THE INDEX <b>↓</b></a><span>01 — 11</span></div>
+</section>
+
+<section class="intro-strip section-wrap" id="directions">
+  <p class="eyebrow">THE ALVEN INDEX <span>—</span> THREE DIRECTIONS</p>
+  <p class="intro-statement">Ideas are connected.<br><em>So is the way we explore them.</em></p>
+  <div class="index-note"><span>01 / 03</span><p>Two core editorial fields. One open space for everything else.</p></div>
+</section>
+
+<section class="direction-section section-wrap" aria-label="Explore ALVEN">
+  <a class="direction direction-business" href="#business">
+    <div class="direction-meta"><span>01 — CORE FIELD</span><span>BUSINESS / FINANCE</span></div>
+    <div class="direction-body"><div><p class="direction-label">UNDERSTAND VALUE</p><h2>Business<br><em>& Finance.</em></h2></div><span class="direction-arrow">↗</span></div>
+    <div class="direction-foot"><span>Markets, money, systems and decisions.</span><span>ENTER FIELD&nbsp; ↗</span></div>
+  </a>
+  <a class="direction direction-marketing" href="#marketing">
+    <div class="direction-meta"><span>02 — CORE FIELD</span><span>MARKETING / STRATEGY</span></div>
+    <div class="direction-body"><div><p class="direction-label">DECODE INFLUENCE</p><h2>Marketing<br><em>& Strategy.</em></h2></div><span class="direction-arrow">↗</span></div>
+    <div class="direction-foot"><span>Attention, positioning, culture and growth.</span><span>ENTER FIELD&nbsp; ↗</span></div>
+  </a>
+  <a class="direction direction-others" href="#others">
+    <div class="direction-meta"><span>03 — OPEN FIELD</span><span>OTHER DISCIPLINES</span></div>
+    <div class="direction-body"><div><p class="direction-label">WIDEN THE LENS</p><h2>Others<span class="others-period">.</span></h2></div><span class="direction-arrow">↗</span></div>
+    <div class="direction-foot"><span>Philosophy, history, society and science.</span><span>EXPLORE TOPICS&nbsp; ↗</span></div>
+  </a>
+</section>
+
+<section class="field-section business-section" id="business">
+  <div class="section-wrap field-inner">
+    <div class="section-heading"><div><p class="eyebrow">FIELD NOTES <span>01</span> / BUSINESS & FINANCE</p><h2>Understand<br><em>what creates value.</em></h2></div><p class="section-description">The mechanics behind money, companies, markets and economic decisions. Not just what happens — why it happens.</p></div>
+    <div class="feature-row">
+      <article class="feature feature-blue"><div class="feature-top"><span>EDITORIAL SERIES / 001</span><span>01</span></div><div class="feature-graphic"><div class="graphic-grid"></div><div class="graphic-equation">REVENUE<br><i>≠</i> PROFIT<br><i>≠</i> CASH</div><span class="graphic-caption">THREE DIFFERENT REALITIES</span></div><div class="feature-info"><div><p class="feature-type">BUSINESS DECODED</p><h3>Revenue is not profit.<br>Profit is not cash.</h3></div><span class="feature-index">01 / 11</span></div></article>
+      <div class="field-aside"><p class="aside-number">01</p><p class="aside-quote">“A business can be profitable on paper and still run out of cash.”</p><p class="aside-copy">A simple distinction. A critical one. ALVEN breaks down the concepts that shape real business decisions.</p><a class="inline-link" href="#series">DISCOVER THE SERIES <span>↗</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="field-section marketing-section" id="marketing">
+  <div class="section-wrap field-inner">
+    <div class="section-heading"><div><p class="eyebrow">FIELD NOTES <span>02</span> / MARKETING & STRATEGY</p><h2>Understand<br><em>what moves people.</em></h2></div><p class="section-description">The systems behind attention, perception, persuasion and growth. Strategy is not noise. It is deliberate choice.</p></div>
+    <div class="marketing-panel"><div class="marketing-copy"><p class="feature-type">THE STRATEGIC LENS</p><h3>Attention is<br>a currency.</h3><p>Every brand competes for a place in someone's mind. The real question is not how loud you are, but what makes you matter.</p><a class="inline-link" href="#series">EXPLORE EDITORIAL SERIES <span>↗</span></a></div><div class="attention-art" aria-hidden="true"><div class="attention-ring"></div><div class="attention-ring ring-two"></div><div class="attention-cross"></div><span>ATTENTION<br>→ VALUE</span><small>POSITION / DIFFERENTIATE / CONNECT</small></div></div>
+  </div>
+</section>
+
+<section class="others-section section-wrap" id="others">
+  <div class="section-heading"><div><p class="eyebrow">OPEN FIELD <span>03</span> / OTHER DISCIPLINES</p><h2>More ways<br><em>to understand.</em></h2></div><p class="section-description">One open space for subjects that challenge assumptions and connect the dots between disciplines.</p></div>
+  <div class="topic-grid">
+    <a class="topic-card philosophy" href="#about"><span class="topic-number">A / 01</span><div class="topic-symbol">?</div><div><h3>Philosophy</h3><p>Ideas, ethics, reason and the questions beneath everyday life.</p></div><span class="topic-arrow">↗</span></a>
+    <a class="topic-card history" href="#about"><span class="topic-number">A / 02</span><div class="topic-symbol">⌁</div><div><h3>History & Society</h3><p>People, power, cultures and patterns across time.</p></div><span class="topic-arrow">↗</span></a>
+    <a class="topic-card science" href="#about"><span class="topic-number">A / 03</span><div class="topic-symbol">◉</div><div><h3>Science & Reality</h3><p>Evidence, nature, technology and the limits of what we know.</p></div><span class="topic-arrow">↗</span></a>
+  </div>
+</section>
+
+<section class="archive-section section-wrap" id="series">
+  <div class="section-heading archive-heading"><div><p class="eyebrow">THE EDITORIAL ARCHIVE</p><h2>Follow the<br><em>thread.</em></h2></div><p class="section-description">Recurring formats built to make complex subjects easier to explore — without making them simplistic.</p></div>
+  <div class="archive-list">
+    <article class="archive-item"><span class="archive-no">01</span><div><p class="feature-type">BUSINESS / EXPLAINER</p><h3>Business Decoded</h3><p>Concepts behind how business actually works.</p></div><span class="archive-status">SERIES</span></article>
+    <article class="archive-item"><span class="archive-no">02</span><div><p class="feature-type">MULTIDISCIPLINARY / SHORT FORM</p><h3>Eleven Things</h3><p>Eleven observations that change how you see a subject.</p></div><span class="archive-status">SERIES</span></article>
+    <article class="archive-item"><span class="archive-no">03</span><div><p class="feature-type">IN DEVELOPMENT</p><h3>New perspectives</h3><p>The archive expands as new work is published.</p></div><span class="archive-status">UP NEXT</span></article>
+  </div>
+</section>
+
+<section class="projects-section section-wrap" id="projects">
+  <div class="section-heading"><div><p class="eyebrow">THE STUDIO / SELECTED WORK</p><h2>Ideas in<br><em>motion.</em></h2></div><p class="section-description">Independent concepts, experiments and projects connected to the ALVEN universe.</p></div>
+  <div class="project-rail">
+    <article class="project-card domus-card"><div class="project-visual"><span class="project-overline">CONCEPT / 001</span><strong>DOMUS<br><i>ELF</i></strong><span class="project-stamp">OBJECTS / SPACE / VALUE</span></div><div class="project-caption"><h3>DOMUS ELF</h3><p>Exploring the business behind objects and spaces.</p></div></article>
+    <article class="project-card undici-card"><div class="project-visual"><span class="project-overline">CONCEPT / 002</span><strong>11</strong><span class="project-stamp">FORM / IDENTITY / CULTURE</span></div><div class="project-caption"><h3>ELEVEN THINGS</h3><p>A recurring format built around the number 11.</p></div></article>
+    <article class="project-card future-card"><div class="project-visual"><span class="project-overline">IN PROGRESS</span><strong>+</strong><span class="project-stamp">NEXT IDEA / OPEN SPACE</span></div><div class="project-caption"><h3>WHAT COMES NEXT</h3><p>New experiments will appear here when ready.</p></div></article>
+  </div>
+</section>
+
+<section class="films-section section-wrap" id="films">
+  <div class="section-heading"><div><p class="eyebrow">MOVING IMAGE / ALVEN FILMS</p><h2>Watch the<br><em>thinking.</em></h2></div><a class="inline-link" href="https://www.instagram.com/alven.n11/" target="_blank" rel="noopener noreferrer">VIEW INSTAGRAM <span>↗</span></a></div>
+  <div class="films-row"><a href="https://www.instagram.com/alven.n11/" target="_blank" rel="noopener noreferrer" class="film-card film-one"><span>FILM / 001</span><b>01</b><strong>THE<br>INTRODUCTION</strong><small>OPEN ON INSTAGRAM ↗</small></a><a href="https://www.instagram.com/alven.n11/" target="_blank" rel="noopener noreferrer" class="film-card film-two"><span>FILM / 002</span><b>02</b><strong>WHO IS<br>ALVEN?</strong><small>OPEN ON INSTAGRAM ↗</small></a><a href="https://www.instagram.com/alven.n11/" target="_blank" rel="noopener noreferrer" class="film-card film-three"><span>FILM / 003</span><b>03</b><strong>DOMUS<br>ELF</strong><small>OPEN ON INSTAGRAM ↗</small></a></div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="section-wrap about-inner"><div class="about-mark">A<span>11</span></div><div class="about-copy"><p class="eyebrow">ABOUT THE PLATFORM</p><h2>Beyond the<br><em>obvious.</em></h2><p>ALVEN is an independent editorial identity exploring business, marketing, philosophy, history, society and science. It connects ideas, examines systems and questions what is usually taken for granted.</p><p class="about-signature">NOW YOU KNOW.</p></div></div>
+</section>
+</main>
+
+<footer class="site-footer section-wrap">
+  <div class="footer-top"><a class="brand footer-brand" href="#home">ALVEN<span class="brand-eleven">11</span></a><p>BEYOND THE OBVIOUS.</p><a class="back-top" href="#home">BACK TO TOP ↑</a></div>
+  <div class="footer-bottom"><span>© ALVEN 2026</span><nav class="social-links" aria-label="Social links"><a href="https://www.instagram.com/alven.n11/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a><a href="https://www.tiktok.com/@alven.n11" target="_blank" rel="noopener noreferrer">TIKTOK ↗</a><a href="https://x.com/alven_n11" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://youtube.com/@alven.n11" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a></nav><a href="mailto:alvencollab@outlook.fr">COLLABORATIONS ↗</a></div>
+  <div class="footer-whisper"><span>ALVEN / 11</span><span>AN OPEN MIND IS A MOVING ONE.</span><span class="whisper-mark" aria-hidden="true">⌁</span></div>
+</footer>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true"><button class="menu-close" id="menu-close" aria-label="Close menu">×</button><a href="#business">01 / Business & Finance</a><a href="#marketing">02 / Marketing & Strategy</a><a href="#others">03 / Others</a><a href="#series">04 / Series</a><a href="#projects">05 / Projects</a><a href="#films">06 / Films</a><a href="#about">07 / About</a></div>
+<script src="app.js"></script>
 </body>
 </html>
