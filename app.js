@@ -41,7 +41,7 @@ function setMenu(open){
  if(lenis){if(open)lenis.stop();else lenis.start()}
  if(open)closeButton.focus();
  else if(wasOpen){
-  const restore=previousMenuFocus&&typeof previousMenuFocus.focus==='function'?previousMenuFocus:menuButton;
+  const restore=previousMenuFocus&&typeof previousMenuFocus.focus==='function'&&!menu.contains(previousMenuFocus)?previousMenuFocus:menuButton;
   restore.focus();
   previousMenuFocus=null;
  }
@@ -83,6 +83,9 @@ function showPage(id,scrollTarget=null,update=true){
   if(lenis)lenis.scrollTo(0,{immediate:true});
   if(update)history.pushState({page:current},'','#'+current);
   reveal(target);
+  if(!reduced&&window.gsap){
+   gsap.fromTo(target,{opacity:0,y:12},{opacity:1,y:0,duration:.42,ease:'power2.out',clearProps:'opacity,transform'});
+  }
   transitioning=false;
   if(scrollTarget)setTimeout(()=>scrollToTarget(scrollTarget),80);
  };
