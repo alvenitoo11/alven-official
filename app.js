@@ -88,6 +88,41 @@ if(window.gsap&&!reduced){
  gsap.fromTo('.hero-11-wrap',{y:24,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out',delay:.42});
  gsap.fromTo('.hero-bottom',{y:18,opacity:0},{y:0,opacity:1,duration:.9,ease:'power3.out',delay:.68});
 }
+
+const bridge=document.getElementById('morph-bridge');
+if(bridge&&!reduced){
+ const art=bridge.querySelector('.morph-art');
+ const rings=bridge.querySelector('.morph-rings');
+ const eleven=bridge.querySelector('.morph-eleven');
+ const glow=bridge.querySelector('.morph-glow');
+ const copy=bridge.querySelector('.morph-copy');
+ const progress=bridge.querySelector('.morph-progress-line i');
+ let ticking=false;
+ const paintBridge=()=>{
+  const rect=bridge.getBoundingClientRect();
+  const travel=Math.max(1,bridge.offsetHeight-window.innerHeight);
+  const p=Math.max(0,Math.min(1,-rect.top/travel));
+  bridge.classList.toggle('is-active',p>.16&&p<.94);
+  const spread=1+p*1.65;
+  rings.style.transform='scale('+spread+') rotate('+(p*22)+'deg)';
+  rings.style.opacity=String(1-p*.34);
+  eleven.style.transform='scale('+(1-p*.72)+') rotate('+(p*18)+'deg)';
+  eleven.style.opacity=String(1-p*.9);
+  glow.style.transform='scale('+(1+p*1.9)+')';
+  glow.style.opacity=String(1-p*.4);
+  art.style.transform='translate(-50%,-50%) scale('+(1+p*.16)+') rotate('+(p*-9)+'deg)';
+  art.style.opacity=String(.95-p*.25);
+  copy.style.opacity=String(Math.max(0,Math.min(1,(p-.18)*3.1)));
+  copy.style.transform='translate3d(0,'+((1-Math.max(0,Math.min(1,(p-.18)*3.1)))*35)+'px,0)';
+  progress.style.width=(p*100)+'%';
+  ticking=false;
+ };
+ const requestPaint=()=>{if(!ticking){requestAnimationFrame(paintBridge);ticking=true}};
+ window.addEventListener('scroll',requestPaint,{passive:true});
+ window.addEventListener('resize',requestPaint);
+ paintBridge();
+}
+
 if(window.Lenis&&!reduced){
  lenis=new Lenis({duration:1.05,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true,orientation:'vertical',gestureOrientation:'vertical',smoothTouch:false});
  function raf(time){lenis.raf(time);requestAnimationFrame(raf)}
