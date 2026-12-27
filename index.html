@@ -43,7 +43,7 @@
    <div class="hero-visual" aria-label="Abstract ALVEN emblem">
     <div class="visual-index">FIG. 011 <span>—</span> THE OTHER ANGLE</div>
     <div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div><div class="visual-orbit orbit-c"></div>
-    <svg class="hero-emblem" viewBox="0 0 520 560" role="img" aria-label="Abstract geometric tiger engraving">
+    <div id="tiger-stage" class="tiger-stage" aria-label="Interactive 3D tiger head"><canvas id="tiger-canvas" aria-hidden="true"></canvas><svg class="hero-emblem hero-fallback" viewBox="0 0 520 560" role="img" aria-label="Abstract geometric tiger engraving">
      <defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8d5df"/><stop offset=".52" stop-color="#668ea0"/><stop offset="1" stop-color="#d6c7a8"/></linearGradient></defs>
      <g fill="none" stroke="url(#metal)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
       <path d="M126 175 83 67 194 119Q260 91 326 119L437 67 394 175Q431 264 393 354Q358 445 260 492Q162 445 127 354Q89 264 126 175Z"/>
@@ -56,7 +56,7 @@
       <path d="M185 457 207 433M335 457 313 433M260 492V450"/>
      </g>
      <g fill="#b7d4df"><circle cx="207" cy="244" r="3.2"/><circle cx="313" cy="244" r="3.2"/><circle cx="260" cy="322" r="2.5"/></g>
-    </svg>
+    </svg></svg></div>
     <div class="visual-stamp">A<br><span>11</span></div>
     <span class="visual-caption">A DIFFERENT POINT OF VIEW</span>
     <span class="visual-coordinate">36°45' N<br>03°03' E</span>
@@ -144,4 +144,5 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 <script src="app.js"></script>
+<script type="module" src="tiger.js"></script>
 </body></html>
