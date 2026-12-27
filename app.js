@@ -38,6 +38,7 @@ function setMenu(open){
  menuButton.setAttribute('aria-expanded',String(open));
  menuButton.setAttribute('aria-label',open?'Close menu':'Open menu');
  document.body.classList.toggle('menu-open',open);
+ if(lenis){if(open)lenis.stop();else lenis.start()}
  if(open)closeButton.focus();
  else if(wasOpen){
   const restore=previousMenuFocus&&typeof previousMenuFocus.focus==='function'?previousMenuFocus:menuButton;
@@ -94,7 +95,10 @@ document.querySelectorAll('[data-scroll]').forEach(link=>{
  if(link.hasAttribute('data-route'))return;
  link.addEventListener('click',event=>{
   event.preventDefault();
-  scrollToTarget(link.dataset.scroll);
+  const target=document.getElementById(link.dataset.scroll);
+  const owner=target?.closest('[data-page]');
+  if(owner&&owner.dataset.page!==current)showPage(owner.dataset.page,link.dataset.scroll);
+  else scrollToTarget(link.dataset.scroll);
  });
 });
 menuButton.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
